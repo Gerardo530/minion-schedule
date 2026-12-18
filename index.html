@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="My Schedule">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#041E42">
-<link rel="apple-touch-icon" href="IMG_7450.jpeg">
+<link rel="apple-touch-icon" href="IMG_2011.png">
 <title>My PSU Schedule</title>
 <script>
   (function() {
@@ -18,10 +18,11 @@
   })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --psu-navy: #041E42; --psu-navy-dark: #020f22; --psu-blue-light: #1e3a5f;
-    --psu-white: #ffffff; --accent-gold: #d9a441; --green: #4a7a5e; --purple: #7a5ea8; --red: #b00020;
+    --psu-white: #ffffff; --accent-gold: #d9a441; --green: #4a7a5e; --purple: #7a5ea8; --red: #b00020; --rose: #b5567a;
     --teal: #1f8a7a; --teal-light: #e6f7f4;
     --bg: #eef1f4; --surface: #ffffff; --surface-alt: #f4f6f8; --surface-alt2: #f8f7fb; --input-bg: #fafbfc;
     --border-light: #d5d9de; --border-light2: #e2ddec;
@@ -87,17 +88,6 @@
   .weather-sub { font-size: 0.8em; color: var(--text-secondary); margin-top: 2px; }
   .weather-hint { font-size: 0.78em; color: var(--warn-color); margin-top: 4px; font-weight: 600; }
 
-  .football-card { background: linear-gradient(135deg, var(--psu-navy) 0%, var(--psu-navy-dark) 100%); color: white; border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(4,30,66,0.2); position: relative; overflow: hidden; }
-  .football-card::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, var(--accent-gold) 0 14px, white 14px 28px); opacity: 0.7; }
-  .football-header { font-size: 0.7em; font-weight: 700; letter-spacing: 0.5px; color: #b9c4d4; margin-bottom: 4px; }
-  .football-opp { font-size: 1.2em; font-weight: 800; }
-  .football-countdown { font-size: 1.5em; font-weight: 800; color: var(--accent-gold); margin-top: 4px; }
-  .football-date { font-size: 0.82em; color: #cfd8e3; margin-top: 2px; }
-  .football-directions { margin-top: 10px; background: rgba(255,255,255,0.15); }
-  .football-toggle { margin-top: 10px; background: rgba(255,255,255,0.12); border: none; color: white; font-size: 0.78em; font-weight: 600; padding: 6px 12px; border-radius: 20px; cursor: pointer; }
-  .football-list { margin-top: 10px; font-size: 0.82em; }
-  .football-list-item { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.1); color: #dbe3ee; }
-  .football-list-item:last-child { border-bottom: none; }
 
   .next-due-pill { background: var(--surface); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); font-size: 0.85em; font-weight: 700; color: var(--heading-color); cursor: pointer; border-left: 4px solid var(--green); }
   .next-due-pill.soon { border-left-color: var(--accent-gold); }
@@ -216,46 +206,38 @@
   .review-check { display: flex !important; align-items: center; gap: 6px; font-weight: 600 !important; }
   #scanReview > button { width: 100%; margin-top: 16px; background: var(--green); color: white; border: none; padding: 13px; border-radius: 10px; font-weight: 700; cursor: pointer; }
 
-  #gpa-section { background: var(--surface); border-radius: 14px; padding: 18px; margin-top: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-top: 4px solid var(--green); }
-  #gpa-section h2 { margin-top: 0; color: var(--heading-color); font-size: 1.05em; display: flex; align-items: center; gap: 6px; }
-  .gpa-baseline-row { display: flex; gap: 10px; margin-bottom: 14px; }
-  .gpa-baseline-row > div { flex: 1; }
-  .gpa-baseline-row label { display: block; font-size: 0.72em; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px; }
-  .gpa-baseline-row input { width: 100%; padding: 8px; border: 1.5px solid var(--border-light); border-radius: 7px; font-size: 0.85em; background: var(--input-bg); color: var(--text-main); box-sizing: border-box; }
-  .gpa-row { display: grid; grid-template-columns: 1fr 50px 62px 26px; gap: 6px; margin-bottom: 8px; align-items: center; }
-  .gpa-row input[type=text] { padding: 8px 6px; border: 1.5px solid var(--border-light); border-radius: 7px; font-size: 0.82em; background: var(--input-bg); color: var(--text-main); }
-  .gpa-row input[type=number] { padding: 8px 2px; border: 1.5px solid var(--border-light); border-radius: 7px; font-size: 0.82em; text-align: center; background: var(--input-bg); color: var(--text-main); }
-  .gpa-row select { padding: 8px 2px; border: 1.5px solid var(--border-light); border-radius: 7px; font-size: 0.82em; background: var(--input-bg); color: var(--text-main); }
-  .gpa-row button { background: none; border: none; color: var(--red); font-size: 1.1em; cursor: pointer; }
-  .gpa-add-btn { width: 100%; background: var(--surface-alt); color: var(--heading-color); border: 1.5px dashed var(--border-light); padding: 10px; border-radius: 8px; font-weight: 700; font-size: 0.86em; cursor: pointer; margin-top: 4px; }
-  .gpa-result { margin-top: 16px; background: var(--surface-alt); border-radius: 10px; padding: 12px 14px; }
-  .gpa-result-row { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; font-size: 0.92em; color: var(--text-main); }
-  .gpa-result-row b { font-size: 1.3em; color: var(--heading-color); }
-  .gpa-result-sub { font-size: 0.76em; color: var(--text-secondary); margin-top: 4px; }
 
-  #workout-section { background: var(--surface); border-radius: 14px; padding: 18px; margin-top: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-top: 4px solid var(--purple); }
-  #workout-section h2 { margin-top: 0; color: var(--heading-color); font-size: 1.05em; display: flex; align-items: center; gap: 6px; }
-  .wk-summary { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-  .wk-streak { font-size: 1em; font-weight: 800; color: var(--heading-color); }
-  .wk-week-strip { display: flex; gap: 5px; }
-  .wk-day { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-alt); color: var(--text-muted); font-size: 0.7em; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--border-light); }
-  .wk-day.active { background: var(--purple); color: white; border-color: var(--purple); }
-  .wk-goal-bar { margin-bottom: 14px; }
-  .wk-goal-label { font-size: 0.8em; color: var(--text-secondary); margin-bottom: 5px; font-weight: 600; }
-  .wk-edit-goal { cursor: pointer; color: var(--psu-blue-light); font-weight: 700; margin-left: 6px; }
-  .wk-goal-track { height: 8px; background: var(--surface-alt); border-radius: 6px; overflow: hidden; }
-  .wk-goal-fill { height: 100%; background: var(--purple); border-radius: 6px; transition: width 0.4s ease; }
-  .workout-card { background: var(--surface-alt); border-left: 5px solid var(--purple); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
-  .workout-top { display: flex; justify-content: space-between; align-items: flex-start; }
-  .workout-type { font-weight: 700; color: var(--text-main); font-size: 0.92em; }
-  .workout-date { font-size: 0.78em; color: var(--text-secondary); margin-top: 2px; }
-  .workout-notes { font-size: 0.82em; color: var(--text-secondary); margin-top: 6px; font-style: italic; }
-  .wk-del { background: none; border: none; color: var(--red); font-size: 0.95em; cursor: pointer; }
+
+  /* ---- Social Links (people you meet, with a simple relationship rank) ---- */
+  #social-section { background: var(--surface); border-radius: 14px; padding: 18px; margin-top: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-top: 4px solid var(--rose); }
+  #social-section h2 { margin-top: 0; color: var(--heading-color); font-size: 1.05em; display: flex; align-items: center; gap: 6px; }
+  .person-card { background: var(--surface-alt); border-left: 5px solid var(--rose); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: center; cursor: pointer; transition: transform 0.15s ease; }
+  .person-card:active { transform: scale(0.97); }
+  .person-photo { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--rose); background: var(--surface); }
+  .person-photo-fallback { width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--surface); border: 2px solid var(--rose); font-weight: 700; font-size: 1.1em; color: var(--rose); }
+  .person-info { flex: 1; min-width: 0; }
+  .person-name { font-weight: 700; color: var(--text-main); font-size: 1em; }
+  .person-handle { font-size: 0.82em; color: var(--text-secondary); margin-top: 1px; }
+  .rank-track { display: flex; gap: 3px; margin-top: 7px; max-width: 220px; }
+  .rank-segment { flex: 1; height: 9px; background: var(--border-light); border-radius: 3px; }
+  .rank-segment.filled { background: var(--rose); }
+  .rank-label { font-size: 0.76em; color: var(--text-secondary); font-weight: 600; margin-top: 4px; }
+  .rank-adjust-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+  .rank-btn { background: var(--surface-alt); color: var(--heading-color); border: 1.5px solid var(--border-light); border-radius: 7px; padding: 5px 14px; font-weight: 700; font-size: 1em; cursor: pointer; }
+  .person-delete-btn { width: 100%; margin-top: 10px; background: none; border: 1.5px solid var(--border-light); color: var(--red); padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .person-photo-preview { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--border-light); background: var(--surface-alt); }
+  .person-modal-photo { display: block; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rose); margin: 4px auto 12px auto; }
+  .assign-form textarea { width: 100%; padding: 9px; margin-top: 4px; border: 1.5px solid var(--border-light); border-radius: 8px; font-size: 0.9em; background: var(--input-bg); color: var(--text-main); font-family: inherit; min-height: 56px; resize: vertical; box-sizing: border-box; }
+  .person-add-btn { width: 100%; margin-top: 14px; background: var(--rose); color: white; border: none; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+  .person-add-btn:active { transform: scale(0.97); }
+  .photo-input-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .photo-pick-btn { background: var(--surface-alt); color: var(--heading-color); border: 1.5px dashed var(--border-light); padding: 8px 12px; border-radius: 8px; font-size: 0.82em; font-weight: 600; cursor: pointer; }
 
   #discord-section { background: var(--surface); border-radius: 14px; padding: 18px; margin-top: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-top: 4px solid #5865F2; }
   #discord-section h2 { margin-top: 0; color: var(--heading-color); font-size: 1.05em; display: flex; align-items: center; gap: 6px; }
   #discord-section label { display: block; font-size: 0.8em; font-weight: 700; color: var(--text-main); margin-top: 10px; }
   #discord-section input { width: 100%; padding: 9px; margin-top: 4px; border: 1.5px solid var(--border-light); border-radius: 8px; font-size: 0.88em; background: var(--input-bg); color: var(--text-main); box-sizing: border-box; }
+  #discord-section textarea { width: 100%; padding: 9px; margin-top: 4px; border: 1.5px solid var(--border-light); border-radius: 8px; font-size: 0.8em; background: var(--input-bg); color: var(--text-main); box-sizing: border-box; font-family: ui-monospace, monospace; min-height: 88px; resize: vertical; line-height: 1.5; }
 
   #add-form { background: var(--surface); border-radius: 14px; padding: 18px; margin-top: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-top: 4px solid var(--accent-gold); }
   #add-form h2 { margin-top: 0; color: var(--heading-color); font-size: 1.05em; display: flex; align-items: center; gap: 6px; }
@@ -285,20 +267,108 @@
   .modal-save-btn { width: 100%; margin-top: 16px; background: var(--psu-navy); color: white; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.95em; cursor: pointer; }
   .modal-save-btn.saved { background: var(--green); }
 
+
+  /* ===== Spring 2027 look ===== */
+  :root{--bg:#eaf0ff;--surface:rgba(255,255,255,.7);--surface-alt:rgba(232,238,255,.75);--input-bg:rgba(255,255,255,.8);--border-light:rgba(99,102,241,.2);--text-main:#0b1230;--text-secondary:#4a557c;--text-muted:#8a93b5;--heading-color:#1b2a78;--card-solid:#fff;--orb1:rgba(99,102,241,.35);--orb2:rgba(34,211,238,.28);--orb3:rgba(244,114,182,.2);--a1:#6366f1;--a2:#22d3ee}
+  [data-theme="dark"]{--bg:#050816;--surface:rgba(16,24,52,.62);--surface-alt:rgba(30,42,86,.55);--input-bg:rgba(20,30,64,.7);--border-light:rgba(148,163,255,.18);--text-main:#eef2ff;--text-secondary:#aab4d8;--text-muted:#7480a8;--heading-color:#c3d0ff;--card-solid:#0d1433;--orb1:rgba(99,102,241,.32);--orb2:rgba(34,211,238,.16);--orb3:rgba(244,114,182,.12)}
+  body{font-family:"Outfit",-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif}
+  body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 15% 10%,var(--orb1),transparent 70%),radial-gradient(35% 35% at 90% 30%,var(--orb2),transparent 70%),radial-gradient(40% 40% at 30% 95%,var(--orb3),transparent 70%);animation:drift 22s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate3d(4%,3%,0) rotate(6deg) scale(1.08)}}
+  button,input,select,textarea{font-family:inherit}
+  #header{background:linear-gradient(120deg,#041E42,#1d3a8a,#4338ca,#0e7490,#041E42);background-size:300% 300%;animation:aurora 16s ease infinite;padding:34px 20px 28px;border-radius:0 0 28px 28px;box-shadow:0 12px 40px rgba(67,56,202,.35)}
+  @keyframes aurora{50%{background-position:100% 50%}}
+  #header h1{font-weight:800}
+  .psu-badge{box-shadow:0 0 0 4px rgba(217,164,65,.25),0 0 28px rgba(217,164,65,.55);animation:badgePop .5s cubic-bezier(.34,1.56,.64,1) both,glow 3s ease-in-out infinite}
+  @keyframes glow{50%{box-shadow:0 0 0 7px rgba(217,164,65,.12),0 0 38px rgba(217,164,65,.8)}}
+  #fxToggle{right:62px}
+  .day-block,#assignments-section,#scan-section,#focus-section,#social-section,#discord-section,#add-form,.weather-card,.next-due-pill,.spotify-now-playing,.spotify-idle{backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-radius:20px;box-shadow:0 10px 30px rgba(10,20,70,.12),inset 0 0 0 1px var(--border-light)}
+  #virtual-section{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px}
+  #now-banner{border:1.5px solid transparent;border-radius:22px;background:linear-gradient(var(--card-solid),var(--card-solid)) padding-box,linear-gradient(135deg,var(--a1),var(--a2),var(--accent-gold)) border-box;box-shadow:0 14px 40px rgba(99,102,241,.3)}
+  .class-card,.assign-card,.person-card,.virtual-card{border-radius:14px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+  .class-card:hover,.person-card:hover,.assign-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(60,70,160,.22)}
+  #assignments-section h2::after,#scan-section h2::after,#focus-section h2::after,#social-section h2::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--a2),transparent)}
+  .scan-btn,.person-add-btn,.assign-form button,#add-form button,.modal-save-btn{background-image:linear-gradient(135deg,rgba(255,255,255,.18),transparent);box-shadow:0 6px 16px rgba(30,40,120,.3)}
+  button,.assign-card,.person-card,.virtual-card{position:relative;overflow:hidden}
+  .class-card{overflow:hidden}
+  .theme-toggle-btn,.hard-reset-btn{overflow:visible}
+  .rip{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none;animation:rip .6s ease-out forwards}
+  @keyframes rip{to{transform:scale(28);opacity:0}}
+  .rv{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+  #fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:400}
+  .prog{height:6px;border-radius:6px;background:var(--border-light);overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent-gold),var(--a1),var(--a2));background-size:200% 100%;animation:shine 2.5s linear infinite;transition:width 1s}
+  @keyframes shine{to{background-position:-200% 0}}
+  .loc-link{color:var(--a1);font-weight:700;text-decoration:none}
+  .focus-wrap{display:flex;align-items:center;gap:18px}.focus-ring{position:relative;width:132px;height:132px;flex-shrink:0}.focus-ring svg{transform:rotate(-90deg);width:100%;height:100%}.fr-bg,.fr-fg{fill:none;stroke-width:9;stroke-linecap:round}.fr-bg{stroke:var(--border-light)}.fr-fg{stroke:url(#fg);transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 6px rgba(99,102,241,.6))}.focus-time{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.7em;font-weight:800;color:var(--heading-color);font-variant-numeric:tabular-nums}.focus-side{flex:1;display:flex;flex-direction:column;gap:8px}.focus-side select{width:100%;padding:9px;border:1.5px solid var(--border-light);border-radius:10px;background:var(--input-bg);color:var(--text-main);font-size:.9em}
+  .adv summary{cursor:pointer;font-size:.82em;font-weight:700;color:var(--text-secondary);margin-top:6px}
+  #ai-section,#trend-section,#quiz-section,#map-section{background:var(--surface);border-radius:20px;padding:18px;margin-top:14px;border-top:4px solid var(--a2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(10,20,70,.12),inset 0 0 0 1px var(--border-light)}
+  #ai-section h2,#trend-section h2,#quiz-section h2,#map-section h2{margin-top:0;color:var(--heading-color);font-size:1.05em;display:flex;align-items:center;gap:6px}
+  #ai-section h2::after,#trend-section h2::after,#quiz-section h2::after,#map-section h2::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--a2),transparent)}
+  #ai-section input{width:100%;padding:10px;border:1.5px solid var(--border-light);border-radius:10px;background:var(--input-bg);color:var(--text-main);font-size:16px}
+  #aiLog{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;margin-bottom:10px}
+  .ai-msg{padding:9px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap;font-size:.92em;line-height:1.4;animation:fadeSlideUp .3s ease both}
+  .ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+  .ai-msg.bot{align-self:flex-start;background:var(--surface-alt);color:var(--text-main)}
+  .ai-row{display:flex;gap:8px}.ai-row .scan-btn{flex:0 0 auto;padding:0 18px}
+  .ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ai-chips button{background:var(--surface-alt);color:var(--heading-color);border:1.5px solid var(--border-light);border-radius:20px;padding:6px 12px;font-size:.78em;font-weight:600;cursor:pointer}
+  #trend-section{border-top-color:var(--accent-gold)}
+  .ai-chips button.on{background:var(--a1);color:#fff;border-color:transparent}
+  .tr-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border-light);text-decoration:none;color:var(--text-main)}
+  .tr-item:last-child{border-bottom:none}
+  .tr-n{font-weight:800;color:var(--a1);min-width:1.5em;font-size:.95em}
+  .tr-t{font-weight:600;font-size:.92em;line-height:1.35}
+  .tr-s{font-size:.75em;color:var(--text-secondary);margin-top:2px}
+  #quiz-section select,#quiz-section textarea{width:100%;padding:10px;border:1.5px solid var(--border-light);border-radius:10px;background:var(--input-bg);color:var(--text-main);font-size:16px;margin-bottom:10px;font-family:inherit}
+  #quiz-section textarea{min-height:90px;resize:vertical}
+  .ai-row.q .scan-btn{padding:13px 16px;flex:1}
+  .q-text{font-weight:700;margin:8px 0;line-height:1.4}
+  .q-opt{display:block;width:100%;text-align:left;margin-top:8px;padding:12px;border:1.5px solid var(--border-light);border-radius:12px;background:var(--surface-alt);color:var(--text-main);font-weight:600;font-size:.92em;cursor:pointer}
+  .q-opt.ok{background:#2f8f5b;color:#fff;border-color:transparent}.q-opt.bad{background:#c0392b;color:#fff;border-color:transparent}
+  .q-exp{font-size:.85em;color:var(--text-secondary);margin-top:10px;line-height:1.4}
+  #routeMap{height:300px;border-radius:16px;overflow:hidden;margin:10px 0;position:relative;z-index:0;isolation:isolate;box-shadow:inset 0 0 0 1px var(--border-light)}
+  [data-theme="dark"] .leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
+  .rt-pin{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#22d3ee);color:#fff;font-weight:800;font-size:.85em;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  #rankUp{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(99,102,241,.55),rgba(4,8,30,.92) 70%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #rankUp.show{display:flex;animation:fadeIn .25s ease both}
+  .ru-card{position:relative;text-align:center;color:#fff;padding:0 24px}
+  .ru-av{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--accent-gold);box-shadow:0 0 40px rgba(217,164,65,.7);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:2.2em;font-weight:800;background:#1b2a78;animation:ruPop .6s cubic-bezier(.2,1.4,.3,1) both}
+  .ru-av img{width:100%;height:100%;object-fit:cover}
+  .ru-title{font-size:2.8em;font-weight:800;letter-spacing:2px;font-style:italic;background:linear-gradient(90deg,#fff,var(--accent-gold),#fff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:ruSlam .55s cubic-bezier(.2,1.3,.3,1) .15s both}
+  .ru-name{font-size:1.2em;font-weight:700;margin-top:4px;animation:fadeSlideUp .5s ease .5s both}
+  .ru-meter{display:flex;gap:4px;margin:18px auto 10px;max-width:280px}
+  .ru-meter i{flex:1;height:12px;border-radius:4px;background:rgba(255,255,255,.22);transform:skewX(-18deg)}
+  .ru-meter i.on{background:linear-gradient(135deg,var(--accent-gold),var(--rose))}
+  .ru-meter i.new{animation:ruFill .5s ease both}
+  .ru-label{font-weight:700;letter-spacing:.5px;animation:fadeSlideUp .5s ease 1.2s both}
+  .ru-ring{position:absolute;left:50%;top:45%;width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid rgba(217,164,65,.8);animation:ruRing 1.6s ease-out infinite}.ru-ring.r2{animation-delay:.5s}
+  @keyframes ruRing{from{transform:scale(.4);opacity:1}to{transform:scale(5);opacity:0}}
+  @keyframes ruPop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+  @keyframes ruSlam{from{transform:scale(3);opacity:0}to{transform:none;opacity:1}}
+  @keyframes ruFill{from{background:rgba(255,255,255,.22);transform:skewX(-18deg) scaleY(1)}50%{transform:skewX(-18deg) scaleY(2.6)}to{background:linear-gradient(135deg,var(--accent-gold),var(--rose));transform:skewX(-18deg) scaleY(1)}}
+  #tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:600;display:flex;padding:6px;border-radius:26px;background:var(--surface);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 12px 40px rgba(10,20,70,.35),inset 0 0 0 1px var(--border-light)}
+  #tabbar button{flex:1;position:relative;z-index:1;border:none;background:none;color:var(--text-secondary);font-weight:700;font-size:.68em;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;transition:color .25s}
+  #tabbar button span{font-size:1.9em;line-height:1;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  #tabbar button.on{color:var(--heading-color)}
+  #tabbar button.on span{transform:translateY(-2px) scale(1.15)}
+  #tabPill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 5);border-radius:20px;background:linear-gradient(135deg,rgba(99,102,241,.28),rgba(34,211,238,.22));box-shadow:0 0 18px rgba(99,102,241,.35);transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+  .tab-hide{display:none !important}
+  body{padding-bottom:110px}
+  .hard-reset-btn{bottom:calc(92px + env(safe-area-inset-bottom))}
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
 </style>
 </head>
 <body>
+<canvas id="fxCanvas"></canvas>
 
 <button id="hardResetBtn" class="hard-reset-btn" onclick="hardReset()" aria-label="Reload to home">🏠</button>
 
 <div id="header">
   <button id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+  <button id="fxToggle" class="theme-toggle-btn" onclick="toggleFx()" aria-label="Toggle effects">✨</button>
   <div class="badge-row">
     <div class="psu-badge">PSU<span class="badge-paw">🐾</span></div>
     <div>
       <h1>My Schedule</h1>
-      <p class="subtitle">Digital Journalism (Sports Broadcasting) · Education Minor</p>
+      <p class="subtitle">Digital Journalism (Sports Broadcasting) · Education Minor · Spring 2027</p>
     </div>
   </div>
 </div>
@@ -306,7 +376,6 @@
 <div id="content">
   <div id="nowPlayingBar" class="now-playing-bar"></div>
   <div id="weatherWidget"></div>
-  <div id="footballWidget"></div>
   <div id="nextDueWidget"></div>
   <div class="home-row">🏠 Home base: <b id="homeLabel">Brumbaugh Hall (Dorm)</b> <button onclick="editHome()">Edit</button></div>
   <div id="now-banner" onclick="openBannerModal()"></div>
@@ -319,8 +388,15 @@
     <div id="virtualClassesList"></div>
   </div>
 
+  <div id="map-section">
+    <h2>🗺️ Campus Route</h2>
+    <div class="scan-desc" id="routeMsg">Your next day of classes, pinned and walked in order.</div>
+    <div id="routeMap"></div>
+    <button class="scan-btn" style="width:100%" onclick="drawRoute()">▶ Replay route</button>
+  </div>
+
   <div id="assignments-section">
-    <h2>📝 Assignments & Exams</h2>
+    <h2>📝 Assignments, Exams & Events</h2>
     <div id="assignmentsList"></div>
     <div class="assign-form">
       <label>Title</label>
@@ -330,10 +406,12 @@
       <datalist id="courseList"></datalist>
       <label>Type</label>
       <select id="assignType">
-        <option>Assignment</option><option>Exam</option><option>Quiz</option><option>Project</option><option>Reading</option>
+        <option>Assignment</option><option>Exam</option><option>Quiz</option><option>Project</option><option>Reading</option><option>Event</option><option>Meeting</option>
       </select>
-      <label>Due Date & Time</label>
+      <label>Due / Start Date & Time</label>
       <input type="datetime-local" id="assignDue">
+      <label>Location (optional)</label>
+      <input type="text" id="assignLocation" placeholder="e.g. Willard 160">
       <button onclick="addAssignment()">+ Add</button>
     </div>
   </div>
@@ -352,53 +430,90 @@
     <button class="reset-link" onclick="resetToDefaults()">↺ Reset to original schedule</button>
   </div>
 
-  <div id="gpa-section">
-    <h2>🎓 GPA Calculator</h2>
-    <div class="gpa-baseline-row">
-      <div><label>Current Cumulative GPA (optional)</label><input type="number" step="0.01" min="0" max="4" id="gpaBaseGpa" oninput="updateGpaBaseline('gpa', this.value)" placeholder="e.g. 3.45"></div>
-      <div><label>Current Total Credits (optional)</label><input type="number" step="0.5" min="0" id="gpaBaseCredits" oninput="updateGpaBaseline('credits', this.value)" placeholder="e.g. 45"></div>
+  <div id="focus-section">
+    <h2>⏱️ Focus Timer</h2>
+    <div class="focus-wrap">
+      <div class="focus-ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a441"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><circle class="fr-bg" cx="60" cy="60" r="52"/><circle class="fr-fg" id="focusArc" cx="60" cy="60" r="52"/></svg><div class="focus-time" id="focusTime">25:00</div></div>
+      <div class="focus-side">
+        <select id="focusCourse"></select>
+        <select id="focusLen" onchange="tickFocus()"><option value="25">25 min</option><option value="45">45 min</option><option value="60">60 min</option></select>
+        <button class="scan-btn" id="focusBtn" onclick="toggleFocus()">▶ Start</button>
+      </div>
     </div>
-    <div id="gpaCourseList"></div>
-    <button class="gpa-add-btn" onclick="addGpaCourse()">+ Add Course</button>
-    <div id="gpaResult" class="gpa-result"></div>
+    <div class="scan-desc" id="focusStats"></div>
   </div>
 
-  <div id="workout-section">
-    <h2>🏋️ Workout Tracker</h2>
-    <div class="wk-summary">
-      <div id="workoutStreak" class="wk-streak"></div>
-      <div id="workoutWeekStrip" class="wk-week-strip"></div>
+  <div id="ai-section">
+    <h2>🤖 Ask AI</h2>
+    <p class="scan-desc">Ask about your week, plan study time, or draft a message. It knows your classes, clubs and what's due.</p>
+    <div id="aiKeyBox">
+      <input type="password" id="aiKeyInput" placeholder="Anthropic API key (sk-ant-...)" autocomplete="off">
+      <button class="scan-btn" style="margin-top:10px;width:100%;" onclick="saveAiKey()">Save key</button>
+      <p class="scan-desc">Get a key at console.anthropic.com (billed per use, separate from the Claude app). It stays in this browser, and your schedule is sent along with each question.</p>
     </div>
-    <div id="workoutGoalBar" class="wk-goal-bar"></div>
-    <div id="workoutHistory"></div>
+    <div id="aiChat" style="display:none;">
+      <div class="ai-chips"><button onclick="askAi('What do I have tomorrow?')">What's tomorrow?</button><button onclick="askAi('What is due or coming up soon?')">What's due?</button><button onclick="askAi('Plan my study time this week around my classes and deadlines.')">Plan my week</button></div>
+      <div id="aiLog"></div>
+      <div class="scan-desc" id="aiAttach" style="display:none"></div>
+      <div class="ai-row"><input type="text" id="aiInput" placeholder="Ask, or tap 📷 to share notes…" onkeydown="if(event.key==='Enter')askAi()"><button class="scan-btn" onclick="document.getElementById('aiImg').click()">📷</button><button class="scan-btn" onclick="askAi()">Send</button></div><input type="file" accept="image/*" id="aiImg" style="display:none" onchange="aiPickImg(event)">
+      <button class="reset-link" onclick="clearAi()">Clear chat</button><button class="reset-link" onclick="changeAiKey()">Change key</button>
+    </div>
+  </div>
+
+  <div id="quiz-section">
+    <h2>🧠 Study Quiz</h2>
+    <div id="quizSetup">
+      <select id="quizCourse"></select>
+      <textarea id="quizNotes" placeholder="Paste your notes, or snap a photo of them. Leave empty to quiz on the course in general."></textarea>
+      <div class="ai-row q"><button class="scan-btn" onclick="document.getElementById('quizImg').click()">📷 Notes photo</button><button class="scan-btn" onclick="startQuiz()">Start quiz</button></div>
+      <input type="file" accept="image/*" id="quizImg" style="display:none" onchange="quizPickImg(event)">
+      <div class="scan-desc" id="quizMsg"></div>
+    </div>
+    <div id="quizPlay" style="display:none"></div>
+  </div>
+
+  <div id="trend-section">
+    <h2>🌍 What's Trending</h2>
+    <div class="ai-chips" id="trendTabs"><button onclick="showTrend('social')">Social</button><button onclick="showTrend('world')">World</button></div>
+    <div id="trendList" class="scan-desc">Loading…</div>
+    <button class="reset-link" onclick="loadTrends(true)">Refresh</button>
+  </div>
+
+  <div id="social-section">
+    <h2>🤝 Social Links</h2>
+    <p class="scan-desc">Keep track of people you meet — a quick note on who they are, and a rank that goes up as you get to know them better.</p>
+    <div id="peopleList"></div>
     <div class="assign-form">
-      <label>Date</label>
-      <input type="date" id="workoutDate">
-      <label>Type</label>
-      <select id="workoutType">
-        <option>Push</option><option>Pull</option><option>Legs</option><option>Upper Body</option>
-        <option>Lower Body</option><option>Full Body</option><option>Cardio</option><option>Other</option>
-      </select>
-      <label>Duration (minutes, optional)</label>
-      <input type="number" id="workoutDuration" min="1" placeholder="e.g. 60">
-      <label>Notes (optional)</label>
-      <input type="text" id="workoutNotes" placeholder="e.g. bench 135x8, squat 185x5">
-      <button onclick="addWorkout()">+ Log Workout</button>
+      <label>Name</label>
+      <input type="text" id="spName" placeholder="e.g. Jordan">
+      <label>Instagram Handle</label>
+      <input type="text" id="spHandle" placeholder="@handle">
+      <label>Photo (optional)</label>
+      <div class="photo-input-row">
+        <img id="spPhotoPreview" class="person-photo-preview" style="display:none;">
+        <button type="button" class="photo-pick-btn" onclick="document.getElementById('spPhotoInput').click()">📷 Choose Photo</button>
+        <input type="file" accept="image/*" id="spPhotoInput" style="display:none;" onchange="handlePersonPhotoInput(event)">
+      </div>
+      <label>Notes</label>
+      <textarea id="spNotes" placeholder="How you met, interests, anything you want to remember..."></textarea>
+      <button class="person-add-btn" onclick="addPerson()">+ Add Person</button>
     </div>
   </div>
 
   <div id="discord-section">
     <h2>💬 Discord Notifications</h2>
-    <p class="scan-desc">Get pinged before class starts or when something's due. Your webhook URL saves only in this browser's storage — never in the code you commit, since your repo is public. Don't paste it into the GitHub file itself.</p>
-    <label>Webhook URL</label>
-    <input type="text" id="discordWebhookInput" placeholder="https://discord.com/api/webhooks/...">
-    <label>Remind me before class (minutes)</label>
-    <input type="number" id="discordLeadInput" min="1" max="60" value="15">
-    <div class="scan-btn-row" style="margin-top:12px;">
-      <button class="scan-btn" onclick="saveDiscordSettings()">💾 Save</button>
-      <button class="scan-btn" onclick="testDiscordWebhook()">🔔 Send Test</button>
-    </div>
+    <p class="scan-desc">Paste a Discord webhook URL to get pinged before class and when something's due. It's saved only in this browser.</p>
+    <input type="text" id="discordWebhookInput" placeholder="https://discord.com/api/webhooks/..." onchange="saveDiscordSettings()">
+    <div class="scan-btn-row" style="margin-top:12px;"><button class="scan-btn" onclick="testDiscordWebhook()">🔔 Send Test</button></div>
     <div id="discordStatus" class="scan-status"></div>
+    <details class="adv"><summary>Advanced</summary>
+      <label>Remind me before class (minutes)</label>
+      <input type="number" id="discordLeadInput" min="1" max="60" value="15" onchange="saveDiscordSettings()">
+      <label>Background pings: Worker URL</label>
+      <input type="text" id="workerUrlInput" placeholder="https://your-worker.workers.dev" onchange="saveDiscordSettings()">
+      <label>Worker key</label>
+      <input type="text" id="workerKeyInput" placeholder="the KEY you set in Cloudflare" onchange="saveDiscordSettings()">
+    </details>
   </div>
 
   <div id="add-form">
@@ -436,48 +551,41 @@
   </div>
 </div>
 
+<div id="rankUp" onclick="hideRankUp()"></div>
 <script>
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 
+const SEMESTER = { name: "Spring 2027", start: "2027-01-11", end: "2027-04-30" };
 const classes = [
-  {
-  id: "comm170", name: "COMM 170", type: "Lecture", days: ["Tue","Thu"],  start: "09:05", end: "10:20", building: "Thomas Building", room: "101", lat: 40.8007882, lon: -77.8603424,
-    description: "Introductory communications course. Instructors: Simon Licen, Chen Fan." },
-  { id: "psu9-021", name: "PSU 9 - 021", type: "First-Year Seminar", days: ["Mon"], start: "11:15", end: "12:30", building: "Willard Building", room: "002", lat: 40.7957665, lon: -77.8639693,
-    description: "A one-credit seminar for Communications students designed to ease the transition to college — covering academic expectations, workload, and campus resources. Instructor: Cynthia Simmons." },
-  { id: "hdfs229-002", name: "HDFS 229 - 002", type: "Lecture", days: ["Tue","Thu"], start: "12:05", end: "13:20", building: "Thomas Building", room: "102", lat: 40.8007882, lon: -77.8603424,
-    description: "Studies child development from before birth through pre-adolescence — social, emotional, cognitive, and physical growth, and how family and community shape it. Instructor: Samantha Tornello." },
-  { id: "comm271-001", name: "COMM 271 - 001", type: "Lecture", days: ["Tue","Thu"], start: "13:35", end: "14:50", building: "Sparks Building", room: "010", lat: 40.796973, lon: -77.8657715,
-    description: "Introduces how journalists use multimedia tools — text, video, audio, social — and covers cross-platform storytelling, data visualization, and digital ethics. Instructors: Maggie Messitt, Xuening Hu." },
-  { id: "geosc10-004", name: "GEOSC 10 - 004", type: "Lecture (Asynchronous)", days: [], start: "00:00", end: "00:00", building: "Online / Asynchronous", room: "",
-    description: "Geology of the National Parks. No fixed weekly meeting time appears on your LionPATH grid — this is likely an asynchronous or self-paced section. Instructor: Richard Alley. 08/24/2026–12/11/2026." },
-  { id: "span100a-002", name: "SPAN 100A - 002", type: "Lecture (Asynchronous)", days: [], start: "00:00", end: "00:00", building: "Online / Asynchronous", room: "",
-    description: "Spanish for Bilingual Speakers. No fixed weekly meeting time appears on your LionPATH grid — this is likely an asynchronous or self-paced section. Instructor: Ariana Mikulski. 08/24/2026–12/11/2026." }
+  { id: "thea102", name: "THEA 102", type: "Lecture", days: ["Mon","Wed"], start: "12:20", end: "13:10", building: "Chambers Building", room: "208", description: "Instructor: Maria Ramirez." },
+  { id: "edpsy101", name: "EDPSY 101", type: "Lecture", days: ["Tue","Thu"], start: "10:35", end: "11:50", building: "Sparks Building", room: "010", lat: 40.796973, lon: -77.8657715, description: "Instructor: Cristin Hall." },
+  { id: "psych100", name: "PSYCH 100", type: "Lecture", days: ["Tue","Thu"], start: "12:05", end: "13:20", building: "East Classroom Building", room: "201", description: "Instructor: Beth Gerace." },
+  { id: "csd146", name: "CSD 146", type: "Lecture", days: ["Tue","Thu"], start: "13:35", end: "14:50", building: "Osmond Laboratory", room: "101", description: "Instructor: Amanda Byrd (she/her)." },
+  { id: "comm160-001v", name: "COMM 160 - 001V", type: "Lecture (Asynchronous)", days: [], start: "00:00", end: "00:00", building: "Online / Asynchronous", room: "", description: "News Writing Skills. No fixed weekly meeting time on your LionPATH grid, so this is online / self-paced. Instructor: Michelle Baker. 01/11/2027–04/30/2027." }
 ];
 
 const HOME_DEFAULT = { name: "Brumbaugh Hall (Dorm)", address: "620 E Park Ave, University Park, PA 16802", lat: 40.8064275, lon: -77.8634179 };
-const BEAVER_STADIUM = { lat: 40.8113202, lon: -77.85503949999999 };
 const PSU_GRADE_POINTS = { "A": 4.00, "A-": 3.67, "B+": 3.33, "B": 3.00, "B-": 2.67, "C+": 2.33, "C": 2.00, "D": 1.00, "F": 0.00 };
 
-const FOOTBALL_SCHEDULE = [
-  { opponent: "Marshall", home: true, start: "2026-09-05T19:30:00Z", tbd: false },
-  { opponent: "Temple", home: false, start: "2026-09-12T16:00:00Z", tbd: false },
-  { opponent: "Buffalo", home: true, start: "2026-09-19T16:00:00Z", tbd: false },
-  { opponent: "Wisconsin", home: true, start: "2026-09-26T17:00:00Z", tbd: true },
-  { opponent: "Northwestern", home: false, start: "2026-10-03T00:00:00Z", tbd: false },
-  { opponent: "USC", home: true, start: "2026-10-10T17:00:00Z", tbd: true },
-  { opponent: "Michigan", home: false, start: "2026-10-17T17:00:00Z", tbd: true },
-  { opponent: "Purdue", home: true, start: "2026-10-31T17:00:00Z", tbd: true },
-  { opponent: "Washington", home: false, start: "2026-11-07T18:00:00Z", tbd: true },
-  { opponent: "Minnesota", home: true, start: "2026-11-14T18:00:00Z", tbd: true },
-  { opponent: "Rutgers", home: true, start: "2026-11-21T18:00:00Z", tbd: true },
-  { opponent: "Maryland", home: false, start: "2026-11-28T18:00:00Z", tbd: true }
+
+const DEFAULT_CLUBS = [
+  { id: "club-cosplay",       name: "Cosplay Club",                 days: ["Mon"], start: "16:00", end: "17:15", building: "Bourke 311",              type: "Club/Activity" },
+  { id: "club-360sports",     name: "360 Sports",                   days: ["Mon"], start: "17:30", end: "18:30", building: "Willard 160",             type: "Club/Activity" },
+  { id: "club-commradio",     name: "Sports CommRadio",             days: ["Mon"], start: "18:15", end: "19:15", building: "Willard 64",              type: "Club/Activity" },
+  { id: "club-sportsnight",   name: "Penn State Sports Night",      days: ["Mon"], start: "20:30", end: "22:30", building: "Studio 003 Media Center", type: "Club/Activity" },
+  { id: "club-sbmeetings",    name: "Sports Broadcasting Meetings", days: ["Tue"], start: "17:00", end: "18:00", building: "Willard 160",             type: "Club/Activity" },
+  { id: "club-atthedesk-tue", name: "At The Desk",                  days: ["Tue"], start: "18:00", end: "19:00", building: "Media Center Willard",    type: "Club/Activity" },
+  { id: "club-atwshowtime",   name: "ATW Showtime",                 days: ["Fri"], start: "21:00", end: "12:00", building: "Willard 213",             type: "Club/Activity" },
+  { id: "club-atthedesk-sun", name: "At the Desk",                  days: ["Sun"], start: "13:30", end: "14:00", building: "Willard 162",             type: "Club/Activity" }
 ];
 
 let allItems = [];
 let currentBannerItemId = null;
 let ocrWorker = null;
 let reviewCandidates = [];
+let pendingPersonPhoto = null;
+let pendingPersonModalPhoto = undefined;
+let pendingRankValue = null;
 
 // ---------- hard reset ----------
 function hardReset() {
@@ -497,7 +605,7 @@ function toggleTheme() {
 
 // ---------- storage helpers ----------
 function loadClubs() { return JSON.parse(localStorage.getItem("clubs") || "[]"); }
-function saveClubs(clubs) { localStorage.setItem("clubs", JSON.stringify(clubs)); }
+function saveClubs(clubs) { localStorage.setItem("clubs", JSON.stringify(clubs)); syncWorkerSoon(); }
 function loadCustomClasses() { return JSON.parse(localStorage.getItem("customClasses") || "[]"); }
 function saveCustomClasses(list) { localStorage.setItem("customClasses", JSON.stringify(list)); }
 function loadClassDetails() { return JSON.parse(localStorage.getItem("classDetails") || "{}"); }
@@ -509,7 +617,7 @@ function saveCoordCache(c) { localStorage.setItem("coordCache", JSON.stringify(c
 function loadWalkOverrides() { return JSON.parse(localStorage.getItem("walkOverrides") || "{}"); }
 function saveWalkOverrides(o) { localStorage.setItem("walkOverrides", JSON.stringify(o)); }
 function loadAssignments() { return JSON.parse(localStorage.getItem("assignments") || "[]"); }
-function saveAssignments(list) { localStorage.setItem("assignments", JSON.stringify(list)); }
+function saveAssignments(list) { localStorage.setItem("assignments", JSON.stringify(list)); syncWorkerSoon(); }
 function loadGpaCourses() { return JSON.parse(localStorage.getItem("gpaCourses") || "[]"); }
 function saveGpaCourses(list) { localStorage.setItem("gpaCourses", JSON.stringify(list)); }
 function loadGpaBaseline() { return JSON.parse(localStorage.getItem("gpaBaseline") || '{"gpa":"","credits":""}'); }
@@ -520,6 +628,26 @@ function loadWorkoutGoal() { return parseInt(localStorage.getItem("workoutGoal")
 function saveWorkoutGoal(n) { localStorage.setItem("workoutGoal", String(n)); }
 function loadNotifiedLog() { return JSON.parse(localStorage.getItem("discordNotified") || "{}"); }
 function saveNotifiedLog(log) { localStorage.setItem("discordNotified", JSON.stringify(log)); }
+function loadPeople() { return JSON.parse(localStorage.getItem("peopleMet") || "[]"); }
+function savePeople(list) { localStorage.setItem("peopleMet", JSON.stringify(list)); }
+
+// Fixes a class that got added through the "Add a Club" form instead of being a real class —
+// runs every load, harmless no-op once the stray entry is gone.
+function migrateEnglClubToClass() {
+  const clubs = loadClubs();
+  const filtered = clubs.filter(c => (c.name || "").trim().toUpperCase() !== "ENGL 30H");
+  if (filtered.length !== clubs.length) saveClubs(filtered);
+}
+// One-time seed so a fresh copy of this app starts with your real clubs and walk correction already in place.
+// Only fires if you don't already have clubs saved — never overwrites anything you've since added or removed.
+function seedDefaultsIfNeeded() {
+  if (localStorage.getItem("seededClubsV1") === "true") return;
+  if (!localStorage.getItem("clubs")) saveClubs(DEFAULT_CLUBS);
+  const overrides = loadWalkOverrides();
+  if (overrides["psu9-021__engl30h"] === undefined) overrides["psu9-021__engl30h"] = 11;
+  saveWalkOverrides(overrides);
+  localStorage.setItem("seededClubsV1", "true");
+}
 
 function toMinutes(t) { const [h,m] = t.split(":").map(Number); return h*60+m; }
 function directionsUrl(building) {
@@ -612,7 +740,7 @@ async function editHome() {
   if (!coords) { alert("Couldn't locate that address automatically — keeping your previous home base. Try a more specific address."); return; }
   saveHome({ name, address, lat: coords.lat, lon: coords.lon });
   document.getElementById("homeLabel").textContent = name;
-  renderWeek(); renderNowBanner(); renderFootball(); renderWeather();
+  renderWeek(); renderNowBanner(); renderWeather();
 }
 
 // ---------- weather ----------
@@ -673,58 +801,6 @@ async function renderWeather() {
     </div>`;
 }
 
-// ---------- football ----------
-function formatCountdown(target) {
-  const diffMs = target - new Date();
-  if (diffMs <= 0) return null;
-  const days = Math.floor(diffMs / 86400000);
-  const hours = Math.floor((diffMs % 86400000) / 3600000);
-  if (days > 0) return `${days}d ${hours}h`;
-  const mins = Math.floor((diffMs % 3600000) / 60000);
-  return `${hours}h ${mins}m`;
-}
-function toggleFootballList() {
-  const el = document.getElementById("footballList");
-  if (el) el.style.display = el.style.display === "none" ? "block" : "none";
-}
-function renderFootball() {
-  const box = document.getElementById("footballWidget");
-  const now = new Date();
-  const upcoming = FOOTBALL_SCHEDULE.filter(g => new Date(g.start) > now);
-  if (upcoming.length === 0) {
-    box.innerHTML = `<div class="football-card"><div class="football-header">🏈 PSU FOOTBALL</div><div class="football-opp">Season complete — We Are!</div></div>`;
-    return;
-  }
-  const next = upcoming[0];
-  const gameDate = new Date(next.start);
-  const countdown = formatCountdown(gameDate);
-  const dateStr = gameDate.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-  const timeStr = gameDate.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-
-  let html = `
-    <div class="football-card">
-      <div class="football-header">🏈 NEXT PSU FOOTBALL${next.home ? " · HOME" : " · AWAY"}</div>
-      <div class="football-opp">${next.home ? "vs" : "at"} ${next.opponent}</div>
-      <div class="football-countdown">${countdown} to kickoff</div>
-      <div class="football-date">${dateStr} · ${timeStr}${next.tbd ? " (time TBD)" : ""}</div>
-  `;
-  if (next.home) {
-    const home = loadHome();
-    const walkMin = estimateWalkMinutes(home, BEAVER_STADIUM);
-    html += `<a class="directions-link football-directions" target="_blank" href="${directionsUrl('Beaver Stadium')}">📍 ${walkMin ? "~" + walkMin + " min walk from " + home.name : "Get directions"}</a>`;
-  } else {
-    html += `<a class="directions-link football-directions" target="_blank" href="https://www.google.com/search?q=${encodeURIComponent('Penn State vs ' + next.opponent + ' where to watch')}">📺 Find where to watch</a>`;
-  }
-  html += `<button class="football-toggle" onclick="toggleFootballList()">${upcoming.length} game${upcoming.length===1?"":"s"} remaining ▾</button>
-    <div class="football-list" id="footballList" style="display:none;">`;
-  upcoming.forEach(g => {
-    const d = new Date(g.start);
-    html += `<div class="football-list-item">${g.home ? "vs" : "at"} ${g.opponent} — ${d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}${g.tbd ? " (TBD)" : ""}</div>`;
-  });
-  html += `</div></div>`;
-  box.innerHTML = html;
-}
-
 // ---------- assignments & exams ----------
 function assignmentUrgency(dueDate) {
   const diffH = (new Date(dueDate) - new Date()) / 3600000;
@@ -751,17 +827,17 @@ function addAssignment() {
   const dueDate = document.getElementById("assignDue").value;
   if (!title || !dueDate) { alert("Please add a title and due date."); return; }
   const list = loadAssignments();
-  list.push({ id: "assign-" + Date.now() + "-" + Math.random().toString(36).slice(2,7), title, course, type, dueDate, completed: false });
+  list.push({ id: "assign-" + Date.now() + "-" + Math.random().toString(36).slice(2,7), title, course, type, dueDate, location: document.getElementById("assignLocation").value.trim(), completed: false });
   saveAssignments(list);
   document.getElementById("assignTitle").value = "";
   document.getElementById("assignCourse").value = "";
-  document.getElementById("assignDue").value = "";
+  document.getElementById("assignDue").value = ""; document.getElementById("assignLocation").value = "";
   renderAssignments();
 }
 function completeAssignment(id) {
   const list = loadAssignments();
   const item = list.find(a => a.id === id);
-  if (item) item.completed = true;
+  if (item) { item.completed = true; confetti(); }
   saveAssignments(list);
   renderAssignments();
 }
@@ -774,7 +850,7 @@ function renderNextDueWidget(list) {
   if (!list || list.length === 0) { box.innerHTML = ""; return; }
   const next = list[0];
   const urgency = assignmentUrgency(next.dueDate);
-  box.innerHTML = `<div class="next-due-pill ${urgency}" onclick="document.getElementById('assignments-section').scrollIntoView({behavior:'smooth'})">📝 ${next.title}${next.course ? " (" + next.course + ")" : ""} — ${dueCountdownText(next.dueDate)}</div>`;
+  box.innerHTML = `<div class="next-due-pill ${urgency}" onclick="gotoTab('tasks')">📝 ${next.title}${next.course ? " (" + next.course + ")" : ""} — ${cdText(next)}</div>`;
 }
 function renderAssignments() {
   const list = loadAssignments().filter(a => !a.completed).sort((a,b) => new Date(a.dueDate) - new Date(b.dueDate));
@@ -787,18 +863,18 @@ function renderAssignments() {
       const due = new Date(a.dueDate);
       const dueStr = due.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}) + " · " + due.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
       return `
-        <div class="assign-card ${urgency}">
+        <div class="assign-card ${urgency}" onclick="openAssignModal('${a.id}')">
           <div class="assign-top">
             <div>
               <div class="assign-title">${a.title}</div>
-              <div class="assign-meta">${a.type}${a.course ? " · " + a.course : ""}</div>
+              <div class="assign-meta">${a.type}${a.course ? " · " + a.course : ""}</div>${a.location ? `<div class="assign-meta">📍 ${a.location} · <a class="loc-link" target="_blank" href="${directionsUrl(a.location)}" onclick="event.stopPropagation()">Directions</a></div>` : ""}
             </div>
-            <div class="assign-countdown">${dueCountdownText(a.dueDate)}</div>
+            <div class="assign-countdown">${cdText(a)}</div>
           </div>
           <div class="assign-due">${dueStr}</div>
           <div class="assign-actions">
-            <button class="done-btn" onclick="completeAssignment('${a.id}')">✓ Done</button>
-            <button class="del-btn" onclick="deleteAssignment('${a.id}')">✕ Remove</button>
+            <button class="done-btn" onclick="event.stopPropagation();completeAssignment('${a.id}')">✓ Done</button>
+            <button class="del-btn" onclick="event.stopPropagation();deleteAssignment('${a.id}')">✕ Remove</button>
           </div>
         </div>`;
     }).join("");
@@ -809,78 +885,6 @@ function renderAssignments() {
     const courseNames = [...new Set(allItems.filter(e => !e.isClub).map(e => e.name))];
     datalist.innerHTML = courseNames.map(n => `<option value="${n}">`).join("");
   }
-}
-
-// ---------- GPA calculator ----------
-function addGpaCourse() {
-  const list = loadGpaCourses();
-  list.push({ id: "gpa-" + Date.now() + "-" + Math.random().toString(36).slice(2,5), name: "", credits: 3, grade: "A" });
-  saveGpaCourses(list);
-  renderGpaCalculator();
-}
-function updateGpaCourse(id, field, value) {
-  const list = loadGpaCourses();
-  const c = list.find(x => x.id === id);
-  if (c) c[field] = field === "credits" ? (parseFloat(value) || 0) : value;
-  saveGpaCourses(list);
-  renderGpaResult();
-}
-function removeGpaCourse(id) {
-  saveGpaCourses(loadGpaCourses().filter(c => c.id !== id));
-  renderGpaCalculator();
-}
-function updateGpaBaseline(field, value) {
-  const b = loadGpaBaseline();
-  b[field] = value;
-  saveGpaBaseline(b);
-  renderGpaResult();
-}
-function computeGpa() {
-  const courses = loadGpaCourses();
-  let totalPoints = 0, totalCredits = 0;
-  courses.forEach(c => {
-    const pts = PSU_GRADE_POINTS[c.grade];
-    if (pts != null && c.credits > 0) { totalPoints += pts * c.credits; totalCredits += c.credits; }
-  });
-  const semesterGpa = totalCredits > 0 ? totalPoints / totalCredits : null;
-  const baseline = loadGpaBaseline();
-  const baseGpa = parseFloat(baseline.gpa);
-  const baseCredits = parseFloat(baseline.credits);
-  let cumulativeGpa = null;
-  if (!isNaN(baseGpa) && !isNaN(baseCredits) && baseCredits > 0) {
-    const combinedCredits = baseCredits + totalCredits;
-    cumulativeGpa = combinedCredits > 0 ? ((baseGpa * baseCredits) + totalPoints) / combinedCredits : null;
-  }
-  return { semesterGpa, cumulativeGpa, totalCredits };
-}
-function renderGpaResult() {
-  const { semesterGpa, cumulativeGpa, totalCredits } = computeGpa();
-  const box = document.getElementById("gpaResult");
-  let html = `<div class="gpa-result-row"><span>This Semester</span><b>${semesterGpa != null ? semesterGpa.toFixed(2) : "—"}</b></div>`;
-  if (cumulativeGpa != null) html += `<div class="gpa-result-row"><span>New Cumulative</span><b>${cumulativeGpa.toFixed(2)}</b></div>`;
-  html += `<div class="gpa-result-sub">${totalCredits} credit${totalCredits===1?"":"s"} entered this semester</div>`;
-  box.innerHTML = html;
-}
-function renderGpaCalculator() {
-  const courses = loadGpaCourses();
-  const box = document.getElementById("gpaCourseList");
-  if (courses.length === 0) {
-    box.innerHTML = `<div class="empty-day">No courses added yet</div>`;
-  } else {
-    box.innerHTML = courses.map(c => `
-      <div class="gpa-row">
-        <input type="text" placeholder="Course name" value="${c.name}" oninput="updateGpaCourse('${c.id}','name',this.value)">
-        <input type="number" min="0" step="0.5" value="${c.credits}" oninput="updateGpaCourse('${c.id}','credits',this.value)">
-        <select onchange="updateGpaCourse('${c.id}','grade',this.value)">
-          ${Object.keys(PSU_GRADE_POINTS).map(g => `<option value="${g}" ${g===c.grade?"selected":""}>${g}</option>`).join("")}
-        </select>
-        <button onclick="removeGpaCourse('${c.id}')">✕</button>
-      </div>`).join("");
-  }
-  const baseline = loadGpaBaseline();
-  document.getElementById("gpaBaseGpa").value = baseline.gpa || "";
-  document.getElementById("gpaBaseCredits").value = baseline.credits || "";
-  renderGpaResult();
 }
 
 // ---------- Spotify ----------
@@ -1008,105 +1012,174 @@ function startNowPlayingPolling() {
   nowPlayingInterval = setInterval(renderNowPlaying, 15000);
 }
 
-// ---------- workout tracker ----------
-function addWorkout() {
-  const date = document.getElementById("workoutDate").value || new Date().toISOString().slice(0,10);
-  const type = document.getElementById("workoutType").value;
-  const duration = parseInt(document.getElementById("workoutDuration").value, 10) || null;
-  const notes = document.getElementById("workoutNotes").value.trim();
-  const list = loadWorkouts();
-  list.push({ id: "wk-" + Date.now() + "-" + Math.random().toString(36).slice(2,5), date, type, duration, notes });
-  saveWorkouts(list);
-  document.getElementById("workoutNotes").value = "";
-  document.getElementById("workoutDuration").value = "";
-  renderWorkouts();
+// ---------- Social Links (people you meet) ----------
+function downscaleImageToDataUrl(file, maxDim, quality) {
+  return new Promise(resolve => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      let { width, height } = img;
+      if (width > height && width > maxDim) { height = Math.round(height * (maxDim / width)); width = maxDim; }
+      else if (height > maxDim) { width = Math.round(width * (maxDim / height)); height = maxDim; }
+      const canvas = document.createElement("canvas");
+      canvas.width = width; canvas.height = height;
+      canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL("image/jpeg", quality));
+    };
+    img.src = url;
+  });
 }
-function deleteWorkout(id) {
-  saveWorkouts(loadWorkouts().filter(w => w.id !== id));
-  renderWorkouts();
+function rankLabel(rank) {
+  if (rank <= 1) return "Just Met";
+  if (rank <= 3) return "Acquaintance";
+  if (rank <= 5) return "Friend";
+  if (rank <= 7) return "Close Friend";
+  if (rank <= 9) return "Very Close";
+  return "Best Friend";
 }
-function editWorkoutGoal() {
-  const current = loadWorkoutGoal();
-  const input = prompt("Weekly workout goal:", current);
-  if (input === null) return;
-  const val = parseInt(input, 10);
-  if (!isNaN(val) && val > 0) saveWorkoutGoal(val);
-  renderWorkouts();
+function rankMeterHtml(rank) {
+  let segments = "";
+  for (let i = 1; i <= 10; i++) segments += `<div class="rank-segment ${i <= rank ? "filled" : ""}"></div>`;
+  return `<div class="rank-track">${segments}</div>`;
 }
-function computeStreak(workouts) {
-  const dates = new Set(workouts.map(w => w.date));
-  let streak = 0;
-  let cursor = new Date();
-  cursor.setHours(0,0,0,0);
-  if (!dates.has(cursor.toISOString().slice(0,10))) cursor.setDate(cursor.getDate() - 1);
-  while (dates.has(cursor.toISOString().slice(0,10))) {
-    streak++;
-    cursor.setDate(cursor.getDate() - 1);
+async function handlePersonPhotoInput(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const dataUrl = await downscaleImageToDataUrl(file, 200, 0.8);
+  pendingPersonPhoto = dataUrl;
+  const preview = document.getElementById("spPhotoPreview");
+  preview.src = dataUrl;
+  preview.style.display = "inline-block";
+}
+function addPerson() {
+  const name = document.getElementById("spName").value.trim();
+  if (!name) { alert("Give them a name first."); return; }
+  const handle = document.getElementById("spHandle").value.trim().replace(/^@/, "");
+  const notes = document.getElementById("spNotes").value.trim();
+  const list = loadPeople();
+  list.push({ id: "person-" + Date.now() + "-" + Math.random().toString(36).slice(2,7), name, handle, notes, rank: 1, photo: pendingPersonPhoto });
+  savePeople(list);
+  document.getElementById("spName").value = "";
+  document.getElementById("spHandle").value = "";
+  document.getElementById("spNotes").value = "";
+  document.getElementById("spPhotoPreview").style.display = "none";
+  document.getElementById("spPhotoPreview").src = "";
+  pendingPersonPhoto = null;
+  renderPeople();
+  const btn = document.querySelector(".person-add-btn");
+  const original = btn.textContent;
+  btn.textContent = "✓ Added!";
+  setTimeout(() => { btn.textContent = original; }, 1200);
+}
+function renderPeople() {
+  const list = loadPeople().sort((a,b) => b.rank - a.rank || a.name.localeCompare(b.name));
+  const box = document.getElementById("peopleList");
+  if (list.length === 0) {
+    box.innerHTML = `<div class="empty-day">No one added yet — add someone below.</div>`;
+    return;
   }
-  return streak;
+  box.innerHTML = list.map(p => `
+    <div class="person-card" data-id="${p.id}" onclick="openPersonModal('${p.id}')">
+      ${p.photo ? `<img class="person-photo" src="${p.photo}" alt="">` : `<div class="person-photo-fallback">${(p.name[0]||"?").toUpperCase()}</div>`}
+      <div class="person-info">
+        <div class="person-name">${p.name}</div>
+        ${p.handle ? `<div class="person-handle">@${p.handle}</div>` : ""}
+        ${rankMeterHtml(p.rank)}
+        <div class="rank-label">${rankLabel(p.rank)}</div>
+      </div>
+    </div>`).join("");
 }
-function render7DayStrip(workouts) {
-  const dates = new Set(workouts.map(w => w.date));
-  let html = "";
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    const key = d.toISOString().slice(0,10);
-    const label = d.toLocaleDateString("en-US", { weekday: "narrow" });
-    html += `<div class="wk-day ${dates.has(key) ? "active" : ""}" title="${d.toLocaleDateString()}">${label}</div>`;
-  }
-  return html;
-}
-function weeklyCount(workouts) {
-  const now = new Date();
-  const startOfWeek = new Date(now);
-  startOfWeek.setDate(now.getDate() - now.getDay());
-  startOfWeek.setHours(0,0,0,0);
-  return workouts.filter(w => new Date(w.date + "T00:00:00") >= startOfWeek).length;
-}
-function renderWorkouts() {
-  const workouts = loadWorkouts().sort((a,b) => new Date(b.date) - new Date(a.date));
-  const streak = computeStreak(workouts);
-  const weekCount = weeklyCount(workouts);
-  const goal = loadWorkoutGoal();
-  const pct = Math.min(100, Math.round((weekCount / goal) * 100));
-
-  document.getElementById("workoutStreak").innerHTML = `🔥 ${streak} day streak`;
-  document.getElementById("workoutWeekStrip").innerHTML = render7DayStrip(workouts);
-  document.getElementById("workoutGoalBar").innerHTML = `
-    <div class="wk-goal-label">This week: ${weekCount} / ${goal} workouts <span class="wk-edit-goal" onclick="editWorkoutGoal()">✏️ edit goal</span></div>
-    <div class="wk-goal-track"><div class="wk-goal-fill" style="width:${pct}%"></div></div>
+function openPersonModal(id) {
+  const p = loadPeople().find(x => x.id === id);
+  if (!p) return;
+  pendingPersonModalPhoto = undefined;
+  pendingRankValue = p.rank;
+  const html = `
+    ${p.photo ? `<img class="person-modal-photo" src="${p.photo}">` : ""}
+    <div class="modal-title">${p.name}</div>
+    <div class="modal-section-label">Name</div>
+    <input class="modal-input" id="pmName" type="text" value="${p.name}">
+    <div class="modal-section-label">Instagram Handle</div>
+    <input class="modal-input" id="pmHandle" type="text" value="${p.handle || ""}" placeholder="@handle">
+    <div class="modal-section-label">Rank</div>
+    <div id="pmMeter">${rankMeterHtml(p.rank)}</div>
+    <div class="rank-label" id="pmRankLabel">${rankLabel(p.rank)}</div>
+    <div class="rank-adjust-row">
+      <button type="button" class="rank-btn" onclick="adjustModalRank(-1)">−</button>
+      <button type="button" class="rank-btn" onclick="adjustModalRank(1)">+</button>
+    </div>
+    <div class="modal-section-label">Photo</div>
+    <div class="photo-input-row">
+      <img id="pmPhotoPreview" class="person-photo-preview" src="${p.photo || ""}" style="${p.photo ? "" : "display:none;"}">
+      <button type="button" class="photo-pick-btn" onclick="document.getElementById('pmPhotoInput').click()">📷 Change Photo</button>
+      <input type="file" accept="image/*" id="pmPhotoInput" style="display:none;" onchange="handleModalPhotoInput(event)">
+    </div>
+    <div class="modal-section-label">Notes</div>
+    <textarea class="modal-textarea" id="pmNotes">${p.notes || ""}</textarea>
+    <button class="modal-save-btn" id="pmSaveBtn" onclick="savePersonModal('${p.id}')">Save</button>
+    <button type="button" class="person-delete-btn" onclick="deletePerson('${p.id}')">Remove</button>
   `;
-
-  const list = document.getElementById("workoutHistory");
-  if (workouts.length === 0) {
-    list.innerHTML = `<div class="empty-day">No workouts logged yet — add your first one below!</div>`;
-  } else {
-    list.innerHTML = workouts.slice(0, 10).map(w => `
-      <div class="workout-card">
-        <div class="workout-top">
-          <div>
-            <div class="workout-type">${w.type}</div>
-            <div class="workout-date">${new Date(w.date + "T00:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}${w.duration ? " · " + w.duration + " min" : ""}</div>
-          </div>
-          <button class="wk-del" onclick="deleteWorkout('${w.id}')">✕</button>
-        </div>
-        ${w.notes ? `<div class="workout-notes">${w.notes}</div>` : ""}
-      </div>`).join("");
-  }
+  document.getElementById("modalContent").innerHTML = html;
+  document.getElementById("classModal").classList.add("active");
+}
+function adjustModalRank(delta) {
+  pendingRankValue = Math.max(0, Math.min(10, (pendingRankValue||0) + delta));
+  document.getElementById("pmMeter").innerHTML = rankMeterHtml(pendingRankValue);
+  document.getElementById("pmRankLabel").textContent = rankLabel(pendingRankValue);
+}
+async function handleModalPhotoInput(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const dataUrl = await downscaleImageToDataUrl(file, 200, 0.8);
+  pendingPersonModalPhoto = dataUrl;
+  const preview = document.getElementById("pmPhotoPreview");
+  preview.src = dataUrl;
+  preview.style.display = "inline-block";
+}
+function savePersonModal(id) {
+  const list = loadPeople();
+  const p = list.find(x => x.id === id);
+  if (!p) return;
+  p.name = document.getElementById("pmName").value.trim() || p.name;
+  p.handle = document.getElementById("pmHandle").value.trim().replace(/^@/, "");
+  const oldRank = p.rank; p.rank = pendingRankValue != null ? pendingRankValue : p.rank;
+  p.notes = document.getElementById("pmNotes").value;
+  if (pendingPersonModalPhoto !== undefined) p.photo = pendingPersonModalPhoto;
+  savePeople(list);
+  renderPeople();
+  if (p.rank > oldRank) showRankUp(p, oldRank);
+  const btn = document.getElementById("pmSaveBtn");
+  btn.textContent = "✓ Saved"; btn.classList.add("saved");
+  setTimeout(() => { btn.textContent = "Save"; btn.classList.remove("saved"); }, 1000);
+}
+function deletePerson(id) {
+  if (!confirm("Remove this person?")) return;
+  savePeople(loadPeople().filter(p => p.id !== id));
+  closeModal();
+  renderPeople();
 }
 
 // ---------- Discord notifications ----------
 function loadDiscordSettingsIntoUI() {
   document.getElementById("discordWebhookInput").value = localStorage.getItem("discordWebhook") || "";
   document.getElementById("discordLeadInput").value = localStorage.getItem("discordLeadMinutes") || "15";
+  document.getElementById("workerUrlInput").value = localStorage.getItem("workerUrl") || "";
+  document.getElementById("workerKeyInput").value = localStorage.getItem("workerKey") || "";
 }
-function saveDiscordSettings() {
+function persistDiscordSettingsFromUI() {
   const url = document.getElementById("discordWebhookInput").value.trim();
   const lead = document.getElementById("discordLeadInput").value;
   if (url) localStorage.setItem("discordWebhook", url);
   else localStorage.removeItem("discordWebhook");
   localStorage.setItem("discordLeadMinutes", lead || "15");
+  localStorage.setItem("workerUrl", document.getElementById("workerUrlInput").value.trim());
+  localStorage.setItem("workerKey", document.getElementById("workerKeyInput").value.trim());
+  syncWorkerSoon();
+  return url;
+}
+function saveDiscordSettings() {
+  const url = persistDiscordSettingsFromUI();
   const status = document.getElementById("discordStatus");
   status.textContent = url ? "✓ Saved!" : "Webhook cleared.";
   setTimeout(() => { status.textContent = ""; }, 2000);
@@ -1115,54 +1188,41 @@ async function sendDiscordMessage({title, description}) {
   const webhook = localStorage.getItem("discordWebhook");
   if (!webhook) return false;
   try {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username: "PSU Schedule", embeds: [{ title, description, color: parseInt("041E42", 16) }] })
-    });
+    const res = await fetch(webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: `**${title}**\n${description}` }) });
     return res.ok;
-  } catch (e) { console.error("Discord send failed", e); return false; }
+  } catch (e) { return false; }
 }
 async function testDiscordWebhook() {
-  const url = document.getElementById("discordWebhookInput").value.trim();
+  const url = persistDiscordSettingsFromUI();
   if (!url) { alert("Paste your webhook URL first."); return; }
-  localStorage.setItem("discordWebhook", url);
   const status = document.getElementById("discordStatus");
   status.textContent = "Sending…";
+  localStorage.setItem("workerUrl", document.getElementById("workerUrlInput").value.trim());
+  localStorage.setItem("workerKey", document.getElementById("workerKeyInput").value.trim());
+  if (workerCfg().url) { status.textContent = (await syncWorker(true)) ? "✓ Sent via worker! Check Discord." : "✗ Worker unreachable — check the URL and key."; return; }
   const ok = await sendDiscordMessage({ title: "✅ Test message", description: "Your PSU Schedule app is connected! You'll get pinged before classes and due dates." });
   status.textContent = ok ? "✓ Sent! Check Discord." : "✗ Failed — double-check the webhook URL.";
 }
 async function checkDiscordNotifications() {
-  const webhook = localStorage.getItem("discordWebhook");
-  if (!webhook) return;
-  const leadMin = parseInt(localStorage.getItem("discordLeadMinutes") || "15", 10);
-  const now = new Date();
-  const dateKey = now.toISOString().slice(0,10);
-  const nowMin = now.getHours()*60 + now.getMinutes();
-  const dayName = DAYS[(now.getDay()+6)%7];
-  const notifiedLog = loadNotifiedLog();
-  let changed = false;
-
-  const todayEvents = allItems.filter(e => e.days.includes(dayName));
-  for (const e of todayEvents) {
-    const diff = toMinutes(e.start) - nowMin;
-    const key = `${dateKey}_${e.id}_class`;
-    if (diff <= leadMin && diff >= 0 && !notifiedLog[key]) {
-      await sendDiscordMessage({ title: "📚 Class starting soon", description: `**${e.name}** starts in ${diff} min\n📍 ${e.building}${e.room ? " " + e.room : ""}` });
-      notifiedLog[key] = true; changed = true;
+  if (!localStorage.getItem("discordWebhook") || workerCfg().url) return; // the worker sends pings when it's set up
+  const now = new Date(), k = localDateKey(now), nowMin = now.getHours() * 60 + now.getMinutes();
+  const lead = parseInt(localStorage.getItem("discordLeadMinutes") || "15", 10);
+  const log = loadNotifiedLog(); let dirty = false;
+  const send = async (key, title, text) => { if (log[key]) return; log[key] = Date.now(); dirty = true; await sendDiscordMessage({ title, description: text }); };
+  if (k >= SEMESTER.start && k <= SEMESTER.end) {
+    const day = DAYS[(now.getDay() + 6) % 7];
+    for (const e of allItems.filter(e => e.days && e.days.includes(day))) {
+      const d = toMinutes(e.start) - nowMin;
+      if (d <= lead && d > -3) await send(`${k}_${e.id}`, "📚 Class starting soon", `**${e.name}** ${d > 0 ? "starts in " + d + " min" : "is starting now"}\n📍 ${e.building}${e.room ? " " + e.room : ""}`);
     }
   }
-
-  const assignments = loadAssignments().filter(a => !a.completed);
-  for (const a of assignments) {
-    const diffH = (new Date(a.dueDate) - now) / 3600000;
-    const key = `${dateKey}_${a.id}_due24`;
-    if (diffH <= 24 && diffH > 0 && !notifiedLog[key]) {
-      await sendDiscordMessage({ title: "📝 Assignment due soon", description: `**${a.title}**${a.course ? " (" + a.course + ")" : ""} is due in ${dueCountdownText(a.dueDate).replace("Due in ","")}` });
-      notifiedLog[key] = true; changed = true;
-    }
+  for (const a of loadAssignments().filter(a => !a.completed)) {
+    const h = (new Date(a.dueDate) - now) / 36e5, evt = /^(Event|Meeting)$/.test(a.type);
+    const what = `**${a.title}**${a.course ? " (" + a.course + ")" : ""}${a.location ? "\n📍 " + a.location : ""}`;
+    if (h > 0 && h <= 1) await send(a.id + "_1h", evt ? "📅 Starting within the hour" : "⏰ Due within the hour", what);
+    else if (h > 1 && h <= 24) await send(a.id + "_24h", evt ? "📅 Coming up within 24 hours" : "📝 Due within 24 hours", what);
   }
-  if (changed) saveNotifiedLog(notifiedLog);
+  if (dirty) { Object.keys(log).forEach(x => { if (Date.now() - log[x] > 3 * 864e5) delete log[x]; }); saveNotifiedLog(log); }
 }
 
 // ---------- status icon (walker / class) ----------
@@ -1226,6 +1286,7 @@ function renderWeek() {
   });
 
   renderVirtualClasses();
+  fillFocusCourses();
 }
 
 function renderVirtualClasses() {
@@ -1249,7 +1310,15 @@ function renderVirtualClasses() {
 }
 
 function renderNowBanner() {
-  const now = new Date();
+  const now = new Date(), k = localDateKey(now);
+  if (k < SEMESTER.start || k > SEMESTER.end) {
+    const pre = k < SEMESTER.start, d = Math.ceil((new Date(SEMESTER.start + "T00:00:00") - now) / 864e5);
+    const sd = DAYS[(new Date(SEMESTER.start + "T00:00:00").getDay() + 6) % 7];
+    const first = allItems.filter(e => e.days && e.days.includes(sd)).sort((a, b) => toMinutes(a.start) - toMinutes(b.start))[0];
+    currentBannerItemId = null;
+    document.getElementById("now-banner").innerHTML = `<div class="banner-flex"><div class="done-icon">${pre ? "❄️" : "🎉"}</div><div class="banner-text"><span class="tag">${SEMESTER.name.toUpperCase()}</span><div class="main-line">${pre ? "Classes start in " + d + " day" + (d === 1 ? "" : "s") : "Semester complete — enjoy the break!"}</div>${pre && first ? `<div class="class-meta">${sd} · first up: ${first.name} · ${formatTime(first.start)}</div>` : ""}</div></div>`;
+    return;
+  }
   const dayName = DAYS[(now.getDay() + 6) % 7];
   const nowMin = now.getHours()*60 + now.getMinutes();
   const todayEventsList = allItems.filter(e => e.days && e.days.includes(dayName)).sort((a,b) => toMinutes(a.start) - toMinutes(b.start));
@@ -1261,7 +1330,7 @@ function renderNowBanner() {
     currentBannerItemId = current.id;
     banner.innerHTML = `<div class="banner-flex">${statusIconHtml("class")}<div class="banner-text">
       <span class="tag"><span class="dot"></span>RIGHT NOW</span>
-      <div class="main-line">${current.name} · until ${formatTime(current.end)}</div>
+      <div class="main-line">${current.name} · until ${formatTime(current.end)}</div><div class="prog"><i style="width:${Math.min(100, Math.round((nowMin - toMinutes(current.start)) / (toMinutes(current.end) - toMinutes(current.start)) * 100))}%"></i></div>
       <div class="class-meta">${current.building}${current.room ? " " + current.room : ""}</div>
       ${current.waitlist ? `<div class="small">⚠️ Waitlisted — confirm you're enrolled</div>` : ""}
       <div class="hint">Tap for details ›</div>
@@ -1611,20 +1680,340 @@ function confirmScan() {
   setTimeout(() => showScanStatus(""), 3000);
 }
 
+// ---------- semester, effects, focus timer, events, background pings ----------
+function localDateKey(d = new Date()) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+// New semester: clear last term's scanned classes and walk corrections (clubs, events and people are kept).
+function rolloverSemester() {
+  if (localStorage.getItem("semester") === SEMESTER.name) return;
+  saveCustomClasses([]); localStorage.removeItem("hideDefaultClasses");
+  const o = loadWalkOverrides(); Object.keys(o).forEach(k => { if (/comm170|psu9-021|hdfs229|comm271|engl30h|geosc10|span100a/.test(k)) delete o[k]; });
+  saveWalkOverrides(o); localStorage.setItem("semester", SEMESTER.name);
+}
+function cdText(a) { const t = dueCountdownText(a.dueDate); return /^(Event|Meeting)$/.test(a.type) ? t.replace("Due in", "In").replace("Overdue", "Past") : t; }
+
+const fx = { on: localStorage.getItem("fx") !== "off" && !matchMedia("(prefers-reduced-motion: reduce)").matches, parts: [], bits: [] };
+const cv = document.getElementById("fxCanvas"), cx = cv.getContext("2d");
+function fxSize() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+function fxSeed() { fx.parts = Array.from({ length: innerWidth < 500 ? 38 : 70 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.8 + .6, vx: (Math.random() - .5) * .25, vy: -(Math.random() * .3 + .08), t: Math.random() * 6.28, c: Math.random() < .3 ? "217,164,65" : "150,170,255" })); }
+function fxLoop() {
+  requestAnimationFrame(fxLoop); if (document.hidden) return;
+  cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
+  if (fx.on) {
+    const P = fx.parts;
+    for (const p of P) { p.x += p.vx; p.y += p.vy; p.t += .03; if (p.y < -5) { p.y = innerHeight + 5; p.x = Math.random() * innerWidth; } if (p.x < -5) p.x = innerWidth + 5; if (p.x > innerWidth + 5) p.x = -5; cx.fillStyle = `rgba(${p.c},${.35 + .3 * Math.sin(p.t)})`; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.28); cx.fill(); }
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d = dx * dx + dy * dy; if (d < 7000) { cx.strokeStyle = `rgba(150,170,255,${.12 * (1 - d / 7000)})`; cx.beginPath(); cx.moveTo(P[i].x, P[i].y); cx.lineTo(P[j].x, P[j].y); cx.stroke(); } }
+  }
+  for (const b of fx.bits) { b.x += b.vx; b.y += b.vy; b.vy += .18; b.a -= .012; b.rot += .2; cx.save(); cx.globalAlpha = Math.max(b.a, 0); cx.translate(b.x, b.y); cx.rotate(b.rot); cx.fillStyle = b.c; cx.fillRect(-3, -2, 6, 4); cx.restore(); }
+  fx.bits = fx.bits.filter(b => b.a > 0 && b.y < innerHeight + 20);
+}
+function confetti(x = innerWidth / 2, y = innerHeight * .4) { if (fx.bits.length > 200) return; for (let i = 0; i < 46; i++) fx.bits.push({ x, y, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 2, a: 1, rot: Math.random() * 6, c: ["#d9a441", "#6366f1", "#22d3ee", "#f472b6", "#fff"][i % 5] }); }
+function toggleFx() { fx.on = !fx.on; localStorage.setItem("fx", fx.on ? "on" : "off"); document.getElementById("fxToggle").style.opacity = fx.on ? 1 : .5; }
+fxSize(); fxSeed(); addEventListener("resize", () => { fxSize(); fxSeed(); }); fxLoop();
+document.getElementById("fxToggle").style.opacity = fx.on ? 1 : .5;
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .06 });
+document.querySelectorAll("#content > div").forEach(el => { el.classList.add("rv"); io.observe(el); });
+document.addEventListener("pointerdown", e => { const t = e.target.closest("button,.class-card,.assign-card,.person-card,.virtual-card"); if (!t) return; const r = t.getBoundingClientRect(), s = document.createElement("span"); s.className = "rip"; s.style.left = e.clientX - r.left + "px"; s.style.top = e.clientY - r.top + "px"; t.appendChild(s); setTimeout(() => s.remove(), 600); });
+
+// focus timer (uses an end timestamp, so it stays accurate if the app is backgrounded)
+const FOCUS_C = 2 * Math.PI * 52;
+function loadFocus() { try { const f = JSON.parse(localStorage.getItem("focus") || "null") || {}; f.log = f.log || []; return f; } catch (e) { return { log: [] }; } }
+function saveFocus(f) { localStorage.setItem("focus", JSON.stringify(f)); }
+function fillFocusCourses() {
+  const sel = document.getElementById("focusCourse"); if (!sel) return; const cur = sel.value;
+  sel.innerHTML = ["General", ...new Set(allItems.filter(e => !e.isClub).map(e => e.name))].map(n => `<option>${n}</option>`).join("");
+  if (cur) sel.value = cur;
+  const qs = document.getElementById("quizCourse"); if (qs) { const qc = qs.value; qs.innerHTML = sel.innerHTML; if (qc) qs.value = qc; }
+}
+function toggleFocus() {
+  const f = loadFocus();
+  if (f.end) delete f.end; else { f.len = +document.getElementById("focusLen").value; f.end = Date.now() + f.len * 60000; f.course = document.getElementById("focusCourse").value; }
+  saveFocus(f); tickFocus();
+}
+function tickFocus() {
+  const f = loadFocus();
+  if (f.end && f.end <= Date.now()) { f.log.push({ d: localDateKey(), m: f.len, c: f.course }); delete f.end; saveFocus(f); confetti(); }
+  const total = (f.end ? f.len : +document.getElementById("focusLen").value) * 60000, left = f.end ? Math.max(f.end - Date.now(), 0) : total;
+  const arc = document.getElementById("focusArc"); arc.style.strokeDasharray = FOCUS_C; arc.style.strokeDashoffset = FOCUS_C * (f.end ? left / total : 1);
+  const sec = Math.ceil(left / 1000); document.getElementById("focusTime").textContent = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+  document.getElementById("focusBtn").textContent = f.end ? "■ Stop" : "▶ Start";
+  const today = localDateKey(), wk = Date.now() - 7 * 864e5, week = f.log.filter(x => new Date(x.d + "T00:00:00") >= wk), by = {};
+  week.forEach(x => by[x.c] = (by[x.c] || 0) + x.m);
+  const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c, m]) => `${c} ${m}m`).join(" · ");
+  document.getElementById("focusStats").textContent = `Today: ${f.log.filter(x => x.d === today).reduce((n, x) => n + x.m, 0)} min · ${week.length} session${week.length === 1 ? "" : "s"} this week${top ? " · " + top : ""}`;
+}
+setInterval(tickFocus, 1000); tickFocus();
+
+// edit an assignment / event (this is where you add a location to existing ones)
+function openAssignModal(id) {
+  const a = loadAssignments().find(x => x.id === id); if (!a) return;
+  const q = v => String(v || "").replace(/"/g, "&quot;");
+  const f = (l, i, v, t = "text") => `<div class="modal-section-label">${l}</div><input class="modal-input" id="${i}" type="${t}" value="${q(v)}">`;
+  document.getElementById("modalContent").innerHTML = `<div class="modal-title">Edit</div>${f("Title", "amTitle", a.title)}${f("Course", "amCourse", a.course)}<div class="modal-section-label">Type</div><select class="modal-input" id="amType">${["Assignment", "Exam", "Quiz", "Project", "Reading", "Event", "Meeting"].map(t => `<option${t === a.type ? " selected" : ""}>${t}</option>`).join("")}</select>${f("Due / start", "amDue", a.dueDate, "datetime-local")}${f("Location", "amLoc", a.location)}<button class="modal-save-btn" onclick="saveAssignModal('${id}')">Save</button>`;
+  document.getElementById("classModal").classList.add("active");
+}
+function saveAssignModal(id) {
+  const list = loadAssignments(), a = list.find(x => x.id === id); if (!a) return;
+  a.title = document.getElementById("amTitle").value.trim() || a.title; a.course = document.getElementById("amCourse").value.trim();
+  a.type = document.getElementById("amType").value; a.dueDate = document.getElementById("amDue").value || a.dueDate; a.location = document.getElementById("amLoc").value.trim();
+  saveAssignments(list); closeModal(); renderAssignments();
+}
+
+// pings: re-check whenever the app wakes up; optional Cloudflare Worker keeps pinging while the site is closed
+function workerCfg() { return { url: localStorage.getItem("workerUrl") || "", key: localStorage.getItem("workerKey") || "" }; }
+let syncT; function syncWorkerSoon() { clearTimeout(syncT); syncT = setTimeout(syncWorker, 1500); }
+async function syncWorker(test) {
+  const { url, key } = workerCfg(), hook = localStorage.getItem("discordWebhook"); if (!url || !key || !hook) return false;
+  const snap = { webhook: hook, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lead: parseInt(localStorage.getItem("discordLeadMinutes") || "15", 10), sem: SEMESTER,
+    recurring: allItems.filter(e => e.days && e.days.length).map(e => ({ id: e.id, name: e.name, days: e.days, start: e.start, loc: e.building + (e.room ? " " + e.room : "") })),
+    events: loadAssignments().filter(a => !a.completed).map(a => ({ id: a.id, title: a.title, course: a.course, type: a.type, loc: a.location || "", dueMs: new Date(a.dueDate).getTime() })) };
+  try { const r = await fetch(url.replace(/\/$/, "") + (test ? "/test" : "/sync"), { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify(snap) }); return r.ok; } catch (e) { return false; }
+}
+setInterval(checkDiscordNotifications, 20000);
+["visibilitychange", "focus", "pageshow", "online"].forEach(ev => addEventListener(ev, () => { if (!document.hidden) { checkDiscordNotifications(); renderNowBanner(); } }));
+setTimeout(() => { checkDiscordNotifications(); syncWorkerSoon(); }, 2500);
+
+// ---------- Ask AI (Claude, called straight from the browser with your own key) ----------
+const AI_MODEL = "claude-haiku-5-5";
+let aiBusy = false, aiMsgs = [];
+try { aiMsgs = JSON.parse(localStorage.getItem("aiChat") || "[]"); } catch (e) {}
+function aiContext() {
+  const now = new Date();
+  const week = allItems.map(e => `${e.name}${e.isClub ? " (club)" : ""}: ${e.days && e.days.length ? e.days.join("/") + " " + formatTime(e.start) + "-" + formatTime(e.end) + " at " + e.building + (e.room ? " " + e.room : "") : "online / no fixed time"}`).join("\n");
+  const tasks = loadAssignments().filter(a => !a.completed).map(a => `${a.title} [${a.type}${a.course ? ", " + a.course : ""}] ${new Date(a.dueDate).toLocaleString()}${a.location ? " at " + a.location : ""}`).join("\n");
+  return `You are the assistant inside a Penn State student's personal schedule app. Be concise and friendly. Now: ${now.toLocaleString()} (today is ${localDateKey(now)}, ${now.toLocaleDateString("en-US", { weekday: "long" })}). You can add assignments/events and people and mark things done with your tools, but only when the student asks (or asks you to add dates from a photo); say what you did. For photos of notes, transcribe the key points and summarize them. Semester: ${SEMESTER.name} (${SEMESTER.start} to ${SEMESTER.end}).\n\nWeekly schedule:\n${week}\n\nOpen assignments and events:\n${tasks || "none"}`;
+}
+function renderAi() {
+  const has = !!localStorage.getItem("aiKey");
+  document.getElementById("aiKeyBox").style.display = has ? "none" : "block";
+  document.getElementById("aiChat").style.display = has ? "block" : "none";
+  const log = document.getElementById("aiLog"); log.innerHTML = "";
+  aiMsgs.forEach(m => { const d = document.createElement("div"); d.className = "ai-msg " + (m.role === "user" ? "user" : "bot"); d.textContent = m.content; log.appendChild(d); });
+  log.scrollTop = log.scrollHeight;
+}
+function saveAiKey() { const k = document.getElementById("aiKeyInput").value.trim(); if (!k) return; localStorage.setItem("aiKey", k); document.getElementById("aiKeyInput").value = ""; renderAi(); }
+function changeAiKey() { localStorage.removeItem("aiKey"); renderAi(); }
+function clearAi() { aiMsgs = []; localStorage.setItem("aiChat", "[]"); renderAi(); }
+let aiImg = null;
+const imgBlock = u => ({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: u.split(",")[1] } });
+function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+async function callAi(body) {
+  const res = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": localStorage.getItem("aiKey"), "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model: AI_MODEL, ...body }) });
+  const data = await res.json();
+  if (!res.ok) throw new Error((data.error && data.error.message) || "Request failed (" + res.status + ")");
+  return data;
+}
+const AI_TOOLS = [
+  { name: "add_assignment", description: "Add an assignment, exam, quiz, project, reading, event or meeting to the student's list.", input_schema: { type: "object", properties: { title: { type: "string" }, due: { type: "string", description: "Local date-time like 2027-01-15T14:30" }, type: { type: "string", enum: ["Assignment", "Exam", "Quiz", "Project", "Reading", "Event", "Meeting"] }, course: { type: "string" }, location: { type: "string" } }, required: ["title", "due", "type"] } },
+  { name: "add_person", description: "Add someone the student met to Social Links.", input_schema: { type: "object", properties: { name: { type: "string" }, instagram: { type: "string" }, notes: { type: "string" } }, required: ["name"] } },
+  { name: "complete_assignment", description: "Mark an open assignment or event done, matching part of its title.", input_schema: { type: "object", properties: { title: { type: "string" } }, required: ["title"] } }
+];
+function runAiTool(name, i) {
+  if (name === "add_assignment") {
+    const due = String(i.due || "").length === 10 ? i.due + "T09:00" : String(i.due || "").slice(0, 16);
+    if (isNaN(new Date(due))) return "Could not read that date.";
+    const l = loadAssignments(); l.push({ id: "assign-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7), title: i.title, course: i.course || "", type: i.type || "Event", dueDate: due, location: i.location || "", completed: false });
+    saveAssignments(l); renderAssignments(); confetti(); return "Added " + i.title + " for " + due;
+  }
+  if (name === "add_person") {
+    const l = loadPeople(); l.push({ id: "person-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7), name: i.name, handle: String(i.instagram || "").replace(/^@/, ""), notes: i.notes || "", rank: 1, photo: null });
+    savePeople(l); renderPeople(); return "Added " + i.name;
+  }
+  if (name === "complete_assignment") {
+    const l = loadAssignments(), a = l.find(x => !x.completed && x.title.toLowerCase().includes(String(i.title || "").toLowerCase()));
+    if (!a) return "No open item matches that title."; a.completed = true; saveAssignments(l); renderAssignments(); confetti(); return "Marked done: " + a.title;
+  }
+  return "Unknown tool";
+}
+function aiPickImg(e) { const f = e.target.files[0]; e.target.value = ""; if (!f) return; downscaleImageToDataUrl(f, 1400, .85).then(u => { aiImg = u; const a = document.getElementById("aiAttach"); a.style.display = "block"; a.textContent = "📎 Photo attached. Add a question, or just tap Send."; }); }
+async function askAi(text) {
+  const input = document.getElementById("aiInput"), q0 = (text || input.value).trim();
+  if ((!q0 && !aiImg) || aiBusy) return;
+  const q = q0 || "Here are my notes. Transcribe the key points, summarize them, and tell me about any dates I should add.", img = aiImg;
+  input.value = ""; aiBusy = true; aiImg = null; document.getElementById("aiAttach").style.display = "none";
+  aiMsgs.push({ role: "user", content: (img ? "📷 " : "") + (q0 || "Notes photo") }); renderAi();
+  const log = document.getElementById("aiLog"), wait = el("div", "ai-msg bot", "Thinking…"); log.appendChild(wait); log.scrollTop = log.scrollHeight;
+  const hist = aiMsgs.slice(-12); while (hist.length && hist[0].role !== "user") hist.shift();
+  const msgs = hist.map(m => ({ role: m.role, content: m.content }));
+  msgs[msgs.length - 1].content = img ? [imgBlock(img), { type: "text", text: q }] : q;
+  let out = "";
+  try {
+    for (let n = 0; n < 4; n++) {
+      const d = await callAi({ max_tokens: 1000, system: aiContext(), tools: AI_TOOLS, messages: msgs });
+      const t = d.content.filter(b => b.type === "text").map(b => b.text).join(""), uses = d.content.filter(b => b.type === "tool_use");
+      if (t) out += (out ? "\n\n" : "") + t;
+      if (!uses.length) break;
+      msgs.push({ role: "assistant", content: d.content });
+      msgs.push({ role: "user", content: uses.map(u => ({ type: "tool_result", tool_use_id: u.id, content: runAiTool(u.name, u.input || {}) })) });
+    }
+    aiMsgs.push({ role: "assistant", content: out || "Done." });
+  } catch (e) { aiMsgs.push({ role: "assistant", content: "⚠️ " + e.message + (/key|auth/i.test(e.message) ? " Tap “Change key” to re-enter it." : "") }); }
+  aiBusy = false; localStorage.setItem("aiChat", JSON.stringify(aiMsgs.slice(-20))); renderAi();
+}
+// study quiz
+let quiz = null, quizImg = null;
+function quizPickImg(e) { const f = e.target.files[0]; e.target.value = ""; if (!f) return; downscaleImageToDataUrl(f, 1400, .85).then(u => { quizImg = u; document.getElementById("quizMsg").textContent = "📷 Notes photo attached"; }); }
+async function startQuiz() {
+  const msg = document.getElementById("quizMsg"), notes = document.getElementById("quizNotes").value.trim(), course = document.getElementById("quizCourse").value || "General";
+  if (!localStorage.getItem("aiKey")) { msg.textContent = "Add your API key in the AI tab first."; return; }
+  msg.textContent = "Writing your quiz…";
+  const content = []; if (quizImg) content.push(imgBlock(quizImg));
+  content.push({ type: "text", text: `Write a 5-question multiple-choice quiz for the course "${course}"${notes || quizImg ? " based on the notes provided" : " covering core intro-level material"}.${notes ? "\n\nNotes:\n" + notes : ""}\nReply with ONLY JSON: {"questions":[{"q":"...","options":["A","B","C","D"],"answer":0,"why":"one short sentence"}]}` });
+  try {
+    const d = await callAi({ max_tokens: 1800, messages: [{ role: "user", content }] }), txt = d.content.filter(b => b.type === "text").map(b => b.text).join("");
+    const qs = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1)).questions;
+    if (!qs || !qs.length || !qs.every(x => Array.isArray(x.options) && typeof x.answer === "number")) throw new Error("The quiz came back in a bad format. Try again.");
+    quiz = { qs, i: 0, score: 0, course }; quizImg = null; msg.textContent = ""; showQuiz();
+  } catch (e) { msg.textContent = "⚠️ " + e.message; }
+}
+function showQuiz() {
+  const setup = document.getElementById("quizSetup"), play = document.getElementById("quizPlay");
+  setup.style.display = quiz ? "none" : "block"; play.style.display = quiz ? "block" : "none"; play.innerHTML = ""; if (!quiz) return;
+  if (quiz.i >= quiz.qs.length) {
+    const pct = quiz.score / quiz.qs.length; if (pct >= .8) { confetti(); setTimeout(() => confetti(innerWidth * .25), 250); setTimeout(() => confetti(innerWidth * .75), 450); }
+    play.append(el("div", "q-text", `${quiz.course}: ${quiz.score}/${quiz.qs.length} ${pct === 1 ? "🏆 Perfect!" : pct >= .6 ? "👏 Nice work" : "📚 Keep studying"}`));
+    const b = el("button", "scan-btn", "New quiz"); b.style.marginTop = "12px"; b.onclick = () => { quiz = null; showQuiz(); }; play.append(b); return;
+  }
+  const q = quiz.qs[quiz.i]; play.append(el("div", "q-text", `Q${quiz.i + 1}/${quiz.qs.length} · ${q.q}`));
+  q.options.forEach((o, k) => { const b = el("button", "q-opt", o); b.onclick = () => answerQuiz(k); play.append(b); });
+}
+function answerQuiz(k) {
+  const play = document.getElementById("quizPlay"), q = quiz.qs[quiz.i];
+  play.querySelectorAll(".q-opt").forEach((b, j) => { b.disabled = true; if (j === q.answer) b.classList.add("ok"); else if (j === k) b.classList.add("bad"); });
+  if (k === q.answer) { quiz.score++; confetti(); }
+  play.append(el("div", "q-exp", (k === q.answer ? "✅ " : "❌ ") + (q.why || "")));
+  const n = el("button", "scan-btn", quiz.i + 1 < quiz.qs.length ? "Next ›" : "See score"); n.style.marginTop = "12px"; n.onclick = () => { quiz.i++; showQuiz(); }; play.append(n);
+}
+// social links rank-up
+function showRankUp(p, from) {
+  const ov = document.getElementById("rankUp"), segs = Array.from({ length: 10 }, (_, i) => `<i class="${i < from ? "on" : i < p.rank ? "new" : ""}" style="animation-delay:${(.9 + (i - from) * .12).toFixed(2)}s"></i>`).join("");
+  ov.innerHTML = `<div class="ru-ring"></div><div class="ru-ring r2"></div><div class="ru-card"><div class="ru-av">${p.photo ? `<img src="${p.photo}" alt="">` : `<span>${(p.name[0] || "?").toUpperCase()}</span>`}</div><div class="ru-title">RANK UP!</div><div class="ru-name"></div><div class="ru-meter">${segs}</div><div class="ru-label">Rank ${from} → ${p.rank} · ${rankLabel(p.rank)}</div></div>`;
+  ov.querySelector(".ru-name").textContent = p.name; ov.classList.add("show"); cv.style.zIndex = 3500;
+  confetti(innerWidth / 2, innerHeight * .45); setTimeout(() => confetti(innerWidth / 2, innerHeight * .45), 350);
+  clearTimeout(window.ruT); window.ruT = setTimeout(hideRankUp, 3200);
+}
+function hideRankUp() { document.getElementById("rankUp").classList.remove("show"); cv.style.zIndex = ""; }
+// campus route (Leaflet + OpenStreetMap, loaded only when needed)
+let routeMap = null, routeLayer = null, routeRun = 0;
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+  const css = new Promise((ok, no) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; l.onload = ok; l.onerror = no; document.head.appendChild(l); });
+  const js = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+  return Promise.all([css, js]);
+}
+async function legPath(a, b) {
+  const q = `${a.lon},${a.lat};${b.lon},${b.lat}`;
+  for (const u of [`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${q}?overview=full&geometries=geojson`, `https://routing.openstreetmap.de/routed-foot/route/v1/driving/${q}?overview=full&geometries=geojson`]) {
+    try { const r = await fetch(u); if (!r.ok) continue; const j = await r.json(); if (j.routes && j.routes[0]) return { ll: j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]), s: j.routes[0].duration }; } catch (e) {}
+  }
+  return { ll: [[a.lat, a.lon], [b.lat, b.lon]], straight: true };
+}
+function animateLeg(leg, run) {
+  return new Promise(res => {
+    const ll = leg.ll, line = L.polyline([], { color: "#6366f1", weight: 5, opacity: .9, lineCap: "round", dashArray: leg.straight ? "6 8" : null }).addTo(routeLayer);
+    const dot = L.circleMarker(ll[0], { radius: 7, color: "#fff", weight: 2, fillColor: "#d9a441", fillOpacity: 1 }).addTo(routeLayer), t0 = performance.now(), dur = Math.min(2200, 600 + ll.length * 12);
+    (function step(t) { if (run !== routeRun) return res(); const k = Math.min((t - t0) / dur, 1), n = Math.max(2, Math.ceil(k * ll.length)); line.setLatLngs(ll.slice(0, n)); dot.setLatLng(ll[Math.min(n, ll.length) - 1]); if (k < 1) requestAnimationFrame(step); else { routeLayer.removeLayer(dot); res(); } })(t0);
+  });
+}
+async function drawRoute() {
+  const msg = document.getElementById("routeMsg"), run = ++routeRun; msg.textContent = "Loading map…";
+  try { await loadLeaflet(); } catch (e) { msg.textContent = "Couldn't load the map. It needs an internet connection."; return; }
+  await ensureCoordsForAllItems();
+  const now = new Date(); let day = "", evs = [];
+  for (let o = 0; o < 7 && !evs.length; o++) { day = DAYS[(new Date(now.getTime() + o * 864e5).getDay() + 6) % 7]; evs = allItems.filter(e => e.days && e.days.includes(day)).sort((a, b) => toMinutes(a.start) - toMinutes(b.start)); }
+  const home = loadHome(), pts = [{ name: home.name, c: { lat: home.lat, lon: home.lon }, n: "🏠" }, ...evs.map((e, i) => ({ name: e.name, t: formatTime(e.start), c: getCoords(e), n: i + 1 })).filter(x => x.c)];
+  if (pts.length < 2) { msg.textContent = "No mapped stops yet. Locations are still being looked up, so try Replay in a moment."; return; }
+  if (!routeMap) { routeMap = L.map("routeMap", { zoomControl: false }); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(routeMap); routeLayer = L.layerGroup().addTo(routeMap); }
+  routeLayer.clearLayers(); routeMap.invalidateSize();
+  routeMap.fitBounds(L.latLngBounds(pts.map(x => [x.c.lat, x.c.lon])), { padding: [34, 34] });
+  pts.forEach(x => L.marker([x.c.lat, x.c.lon], { icon: L.divIcon({ className: "", html: `<div class="rt-pin">${x.n}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }) }).bindPopup(x.name + (x.t ? " · " + x.t : "")).addTo(routeLayer));
+  const legs = []; for (let i = 0; i < pts.length - 1; i++) legs.push(await legPath(pts[i].c, pts[i + 1].c));
+  const mins = Math.round(legs.reduce((n, l) => n + (l.s || 0), 0) / 60), exact = legs.every(l => !l.straight);
+  msg.textContent = `${day}: ${pts.length - 1} stop${pts.length === 2 ? "" : "s"}${exact ? " · about " + mins + " min of walking" : ""}${exact ? "" : " (straight lines, no walking route found)"}`;
+  for (const l of legs) { if (run !== routeRun) return; await animateLeg(l, run); }
+}
+new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); drawRoute(); } }, { threshold: .3 }).observe(document.getElementById("map-section"));
+renderAi();
+
+// ---------- What's trending (Bluesky trends + Wikipedia news; free, no keys) ----------
+let trendData = null, trendTab = "social";
+const wiki = t => "https://en.wikipedia.org/wiki/" + encodeURIComponent(String(t).replace(/ /g, "_"));
+async function jget(u) { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json(); }
+async function loadTrends(force) {
+  let cached = null; try { cached = JSON.parse(localStorage.getItem("trendCache") || "null"); } catch (e) {}
+  if (cached && !force && Date.now() - cached.t < 18e5) { trendData = cached.d; return showTrend(trendTab); }
+  document.getElementById("trendList").textContent = "Loading…";
+  const d = { social: [], world: [] }, day = o => { const x = new Date(Date.now() - o * 864e5); return x.getUTCFullYear() + "/" + String(x.getUTCMonth() + 1).padStart(2, "0") + "/" + String(x.getUTCDate()).padStart(2, "0"); };
+  await Promise.all([
+    (async () => {
+      for (const ep of ["getTrends", "getTrendingTopics"]) {
+        try {
+          const j = await jget("https://public.api.bsky.app/xrpc/app.bsky.unspecced." + ep + "?limit=12"), arr = j.trends || j.topics || [];
+          if (arr.length) { d.social = arr.map(t => ({ t: t.displayName || t.topic, s: t.postCount ? t.postCount.toLocaleString() + " posts" : "Bluesky", u: t.link ? (t.link[0] === "/" ? "https://bsky.app" + t.link : t.link) : "https://bsky.app/search?q=" + encodeURIComponent(t.topic) })); return; }
+        } catch (e) {}
+      }
+    })(),
+    (async () => {
+      for (const o of [0, 1, 2]) {
+        try {
+          const j = await jget("https://en.wikipedia.org/api/rest_v1/feed/featured/" + day(o));
+          const news = (j.news || []).slice(0, 5).map(n => { const l = n.links && n.links[0]; return { t: new DOMParser().parseFromString(n.story, "text/html").body.textContent.trim(), s: "In the news", u: l && l.content_urls ? l.content_urls.desktop.page : l && l.title ? wiki(l.title) : "https://en.wikipedia.org/wiki/Portal:Current_events" }; });
+          const read = ((j.mostread && j.mostread.articles) || []).filter(a => !/^(Main_Page|Special:|Wikipedia:|Portal:|File:|Help:)/.test(a.title)).slice(0, 8).map(a => ({ t: a.normalizedtitle || a.title, s: (a.description ? a.description + " · " : "") + a.views.toLocaleString() + " views", u: a.content_urls ? a.content_urls.desktop.page : wiki(a.title) }));
+          if (news.length || read.length) { d.world = [...news, ...read]; return; }
+        } catch (e) {}
+      }
+    })()
+  ]);
+  if (d.social.length || d.world.length) localStorage.setItem("trendCache", JSON.stringify({ t: Date.now(), d }));
+  else if (cached) Object.assign(d, cached.d);
+  trendData = d; showTrend(trendTab);
+}
+function showTrend(tab) {
+  trendTab = tab; document.querySelectorAll("#trendTabs button").forEach((b, i) => b.classList.toggle("on", ["social", "world"][i] === tab));
+  const box = document.getElementById("trendList"), list = (trendData && trendData[tab]) || []; box.innerHTML = "";
+  if (!list.length) { box.textContent = "Couldn't load this right now. Check your connection and tap Refresh."; return; }
+  list.forEach((it, i) => {
+    const a = document.createElement("a"), n = document.createElement("span"), w = document.createElement("div"), t = document.createElement("div"), m = document.createElement("div");
+    a.className = "tr-item"; a.href = it.u; a.target = "_blank"; a.rel = "noopener"; n.className = "tr-n"; n.textContent = i + 1; t.className = "tr-t"; t.textContent = it.t; m.className = "tr-s"; m.textContent = it.s;
+    w.style.flex = "1"; w.append(t, m); a.append(n, w); box.appendChild(a);
+  });
+}
+loadTrends();
+
+// ---------- tabs: one group of sections at a time ----------
+const TABS = [["today", "🏠", "Today", "#nowPlayingBar,#weatherWidget,#nextDueWidget,.home-row,#now-banner,#week-container,#virtual-section,#map-section"], ["tasks", "✅", "Tasks", "#assignments-section,#focus-section"], ["ai", "🤖", "AI", "#ai-section,#quiz-section"], ["social", "👥", "Social", "#social-section,#trend-section"], ["more", "⚙️", "More", "#scan-section,#discord-section,#add-form"]];
+function gotoTab(name, noScroll) {
+  if (!TABS.some(t => t[0] === name)) name = "today";
+  const prev = localStorage.getItem("tab"); localStorage.setItem("tab", name);
+  document.querySelectorAll("#content > *").forEach(e => { const on = e.dataset.tab === name; e.classList.toggle("tab-hide", !on); if (on && prev !== name && e.classList.contains("in")) { e.style.animation = "none"; void e.offsetWidth; e.style.animation = "fadeSlideUp .45s ease both"; } });
+  const i = TABS.findIndex(t => t[0] === name);
+  document.getElementById("tabPill").style.transform = `translateX(${i * 100}%)`;
+  document.querySelectorAll("#tabbar button").forEach((b, j) => b.classList.toggle("on", j === i));
+  if (!noScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+(function buildTabs() {
+  const week = document.getElementById("week-container");
+  TABS.forEach(t => document.querySelectorAll(t[3]).forEach(e => e.dataset.tab = t[0]));
+  document.querySelectorAll("#content > *").forEach(e => { if (!e.dataset.tab) e.dataset.tab = (e.compareDocumentPosition(week) & 4) ? "today" : "more"; });
+  const nav = document.createElement("nav"); nav.id = "tabbar";
+  nav.innerHTML = '<div id="tabPill"></div>' + TABS.map(t => `<button onclick="gotoTab('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join("");
+  document.body.appendChild(nav);
+  gotoTab(localStorage.getItem("tab") || "today", true);
+})();
+
 // ---------- init ----------
 document.getElementById("themeToggle").textContent = (document.documentElement.getAttribute("data-theme") === "dark") ? "☀️" : "🌙";
 document.getElementById("homeLabel").textContent = loadHome().name;
-document.getElementById("workoutDate").value = new Date().toISOString().slice(0,10);
+migrateEnglClubToClass();
+seedDefaultsIfNeeded();
+rolloverSemester();
 renderWeek();
 renderNowBanner();
 renderWeather();
-renderFootball();
 renderAssignments();
-renderGpaCalculator();
-renderWorkouts();
+renderPeople();
 loadDiscordSettingsIntoUI();
 ensureCoordsForAllItems();
-setInterval(() => { renderNowBanner(); renderFootball(); renderAssignments(); checkDiscordNotifications(); }, 60000);
+setInterval(() => { renderNowBanner(); renderAssignments(); checkDiscordNotifications(); }, 60000);
 setInterval(renderWeather, 20*60*1000);
 
 (async function initSpotify() {
