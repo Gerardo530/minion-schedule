@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="My Schedule">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#041E42">
-<link rel="apple-touch-icon" href="IMG_2016.png">
+<link rel="apple-touch-icon" href="IMG_7450.jpeg">
 <title>My PSU Schedule</title>
 <script>
   (function() {
@@ -300,9 +300,9 @@
   .loc-link{color:var(--a1);font-weight:700;text-decoration:none}
   .focus-wrap{display:flex;align-items:center;gap:18px}.focus-ring{position:relative;width:132px;height:132px;flex-shrink:0}.focus-ring svg{transform:rotate(-90deg);width:100%;height:100%}.fr-bg,.fr-fg{fill:none;stroke-width:9;stroke-linecap:round}.fr-bg{stroke:var(--border-light)}.fr-fg{stroke:url(#fg);transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 6px rgba(99,102,241,.6))}.focus-time{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.7em;font-weight:800;color:var(--heading-color);font-variant-numeric:tabular-nums}.focus-side{flex:1;display:flex;flex-direction:column;gap:8px}.focus-side select{width:100%;padding:9px;border:1.5px solid var(--border-light);border-radius:10px;background:var(--input-bg);color:var(--text-main);font-size:.9em}
   .adv summary{cursor:pointer;font-size:.82em;font-weight:700;color:var(--text-secondary);margin-top:6px}
-  #ai-section,#trend-section,#quiz-section,#map-section{background:var(--surface);border-radius:20px;padding:18px;margin-top:14px;border-top:4px solid var(--a2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(10,20,70,.12),inset 0 0 0 1px var(--border-light)}
-  #ai-section h2,#trend-section h2,#quiz-section h2,#map-section h2{margin-top:0;color:var(--heading-color);font-size:1.05em;display:flex;align-items:center;gap:6px}
-  #ai-section h2::after,#trend-section h2::after,#quiz-section h2::after,#map-section h2::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--a2),transparent)}
+  #ai-section,#trend-section,#quiz-section,#map-section,#canvas-section{background:var(--surface);border-radius:20px;padding:18px;margin-top:14px;border-top:4px solid var(--a2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(10,20,70,.12),inset 0 0 0 1px var(--border-light)}
+  #ai-section h2,#trend-section h2,#quiz-section h2,#map-section h2,#canvas-section h2{margin-top:0;color:var(--heading-color);font-size:1.05em;display:flex;align-items:center;gap:6px}
+  #ai-section h2::after,#trend-section h2::after,#quiz-section h2::after,#map-section h2::after,#canvas-section h2::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--a2),transparent)}
   #ai-section input{width:100%;padding:10px;border:1.5px solid var(--border-light);border-radius:10px;background:var(--input-bg);color:var(--text-main);font-size:16px}
   #aiLog{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;margin-bottom:10px}
   .ai-msg{padding:9px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap;font-size:.92em;line-height:1.4;animation:fadeSlideUp .3s ease both}
@@ -353,6 +353,10 @@
   .tab-hide{display:none !important}
   body{padding-bottom:110px}
   .hard-reset-btn{bottom:calc(92px + env(safe-area-inset-bottom))}
+  #canvas-section input[type=text],#canvas-section input[type=password]{width:100%;padding:10px;border:1.5px solid var(--border-light);border-radius:10px;background:var(--input-bg);color:var(--text-main);font-size:16px}
+  #canvas-section label{display:block;font-size:.8em;font-weight:700;color:var(--text-main);margin-top:10px}
+  #canvasGrades,#canvasNews{margin-top:12px}
+  .cv-grade{padding:10px 0;border-bottom:1px solid var(--border-light);cursor:pointer}.cv-grade>div:first-child{display:flex;justify-content:space-between;font-weight:700;font-size:.92em}.cv-val{color:var(--a1)}
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
 </style>
 </head>
@@ -428,6 +432,24 @@
     <div id="scanStatus" class="scan-status"></div>
     <div id="scanReview" style="display:none;"></div>
     <button class="reset-link" onclick="resetToDefaults()">↺ Reset to original schedule</button>
+  </div>
+
+  <div id="canvas-section">
+    <h2>🎓 Canvas</h2>
+    <p class="scan-desc">In Canvas, open Calendar and tap "Calendar Feed" to copy your link. Paste it here and your assignments sync in each time you open the app.</p>
+    <input type="text" id="canvasUrl" placeholder="https://psu.instructure.com/feeds/calendars/user_….ics" onchange="saveCanvasUrl()">
+    <div class="scan-btn-row" style="margin-top:12px"><button class="scan-btn" onclick="syncCanvas()">🔄 Sync now</button><button class="scan-btn" onclick="document.getElementById('canvasFile').click()">📄 Import .ics file</button></div>
+    <input type="file" accept=".ics,text/calendar" id="canvasFile" style="display:none" onchange="importCanvasFile(event)">
+    <div class="scan-status" id="canvasMsg"></div>
+    <details class="adv"><summary>Connect your account for grades, submissions &amp; announcements</summary>
+      <label>Canvas address</label><input type="text" id="cvDomain" placeholder="psu.instructure.com">
+      <label>Access token</label><input type="password" id="cvToken" placeholder="Canvas → Account → Settings → New Access Token" autocomplete="off">
+      <button class="scan-btn" style="margin-top:12px;width:100%" onclick="saveCanvasAcct()">Connect &amp; load</button>
+      <div class="scan-status" id="canvasAcctMsg"></div>
+      <p class="scan-desc">The token stays in this browser only.</p>
+    </details>
+    <div id="canvasGrades"></div>
+    <div id="canvasNews"></div>
   </div>
 
   <div id="focus-section">
@@ -842,6 +864,8 @@ function completeAssignment(id) {
   renderAssignments();
 }
 function deleteAssignment(id) {
+  const gone = loadAssignments().find(a => a.id === id);
+  if (gone && gone.canvasUid) { const ig = JSON.parse(localStorage.getItem("canvasIgnore") || "[]"); ig.push(gone.canvasUid); localStorage.setItem("canvasIgnore", JSON.stringify(ig)); }
   saveAssignments(loadAssignments().filter(a => a.id !== id));
   renderAssignments();
 }
@@ -867,7 +891,7 @@ function renderAssignments() {
           <div class="assign-top">
             <div>
               <div class="assign-title">${a.title}</div>
-              <div class="assign-meta">${a.type}${a.course ? " · " + a.course : ""}</div>${a.location ? `<div class="assign-meta">📍 ${a.location} · <a class="loc-link" target="_blank" href="${directionsUrl(a.location)}" onclick="event.stopPropagation()">Directions</a></div>` : ""}
+              <div class="assign-meta">${a.type}${a.course ? " · " + a.course : ""}${a.canvasMissing ? " · ⚠️ Missing in Canvas" : ""}</div>${a.location ? `<div class="assign-meta">📍 ${a.location} · <a class="loc-link" target="_blank" href="${directionsUrl(a.location)}" onclick="event.stopPropagation()">Directions</a></div>` : ""}
             </div>
             <div class="assign-countdown">${cdText(a)}</div>
           </div>
@@ -1780,7 +1804,7 @@ function aiContext() {
   const now = new Date();
   const week = allItems.map(e => `${e.name}${e.isClub ? " (club)" : ""}: ${e.days && e.days.length ? e.days.join("/") + " " + formatTime(e.start) + "-" + formatTime(e.end) + " at " + e.building + (e.room ? " " + e.room : "") : "online / no fixed time"}`).join("\n");
   const tasks = loadAssignments().filter(a => !a.completed).map(a => `${a.title} [${a.type}${a.course ? ", " + a.course : ""}] ${new Date(a.dueDate).toLocaleString()}${a.location ? " at " + a.location : ""}`).join("\n");
-  return `You are the assistant inside a Penn State student's personal schedule app. Be concise and friendly. Now: ${now.toLocaleString()} (today is ${localDateKey(now)}, ${now.toLocaleDateString("en-US", { weekday: "long" })}). You can add assignments/events and people and mark things done with your tools, but only when the student asks (or asks you to add dates from a photo); say what you did. For photos of notes, transcribe the key points and summarize them. Semester: ${SEMESTER.name} (${SEMESTER.start} to ${SEMESTER.end}).\n\nWeekly schedule:\n${week}\n\nOpen assignments and events:\n${tasks || "none"}`;
+  return `You are the assistant inside a Penn State student's personal schedule app. Be concise and friendly. Now: ${now.toLocaleString()} (today is ${localDateKey(now)}, ${now.toLocaleDateString("en-US", { weekday: "long" })}). You can add assignments/events and people and mark things done with your tools, but only when the student asks (or asks you to add dates from a photo); say what you did. For photos of notes, transcribe the key points and summarize them. Semester: ${SEMESTER.name} (${SEMESTER.start} to ${SEMESTER.end}).\n\nWeekly schedule:\n${week}\n\nOpen assignments and events:\n${tasks || "none"}${cvCourses.length ? "\n\nCurrent grades:\n" + cvCourses.map(c => (c.course_code || c.name) + ": " + ((c.enrollments[0] || {}).computed_current_score ?? "n/a")).join("\n") : ""}`;
 }
 function renderAi() {
   const has = !!localStorage.getItem("aiKey");
@@ -1980,7 +2004,7 @@ function showTrend(tab) {
 loadTrends();
 
 // ---------- tabs: one group of sections at a time ----------
-const TABS = [["today", "🏠", "Today", "#nowPlayingBar,#weatherWidget,#nextDueWidget,.home-row,#now-banner,#week-container,#virtual-section,#map-section"], ["tasks", "✅", "Tasks", "#assignments-section,#focus-section"], ["ai", "🤖", "AI", "#ai-section,#quiz-section"], ["social", "👥", "Social", "#social-section,#trend-section"], ["more", "⚙️", "More", "#scan-section,#discord-section,#add-form"]];
+const TABS = [["today", "🏠", "Today", "#nowPlayingBar,#weatherWidget,#nextDueWidget,.home-row,#now-banner,#week-container,#virtual-section,#map-section"], ["tasks", "✅", "Tasks", "#assignments-section,#canvas-section,#focus-section"], ["ai", "🤖", "AI", "#ai-section,#quiz-section"], ["social", "👥", "Social", "#social-section,#trend-section"], ["more", "⚙️", "More", "#scan-section,#discord-section,#add-form"]];
 function gotoTab(name, noScroll) {
   if (!TABS.some(t => t[0] === name)) name = "today";
   const prev = localStorage.getItem("tab"); localStorage.setItem("tab", name);
@@ -1999,6 +2023,128 @@ function gotoTab(name, noScroll) {
   document.body.appendChild(nav);
   gotoTab(localStorage.getItem("tab") || "today", true);
 })();
+
+// ---------- Canvas (calendar feed import) ----------
+function parseIcs(txt) {
+  const out = []; let cur = null;
+  for (const ln of txt.replace(/\r?\n[ \t]/g, "").split(/\r?\n/)) {
+    if (ln === "BEGIN:VEVENT") cur = {};
+    else if (ln === "END:VEVENT") { if (cur) out.push(cur); cur = null; }
+    else if (cur) { const i = ln.indexOf(":"); if (i > 0) { const k = ln.slice(0, i).split(";")[0]; if (!(k in cur)) cur[k] = ln.slice(i + 1).replace(/\\([,;])/g, "$1").replace(/\\n/gi, " ").replace(/\\\\/g, "\\"); } }
+  }
+  return out;
+}
+function icsDate(v) {
+  const m = String(v).match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(?:\d\d)?(Z)?)?$/); if (!m) return null;
+  if (!m[4]) return `${m[1]}-${m[2]}-${m[3]}T23:59`;
+  if (m[6]) { const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5])); return localDateKey(d) + "T" + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  return `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}`;
+}
+function mergeCanvas(evs) {
+  const list = loadAssignments(), byUid = new Map(list.filter(a => a.canvasUid).map(a => [a.canvasUid, a])), ig = JSON.parse(localStorage.getItem("canvasIgnore") || "[]");
+  let added = 0, updated = 0; const cutoff = Date.now() - 14 * 864e5;
+  for (const e of evs) {
+    const due = icsDate(e.DTSTART || ""); if (!due || !e.UID || !e.SUMMARY || ig.includes(e.UID)) continue;
+    const m = e.SUMMARY.match(/^(.*?)\s*\[([^\]]+)\]\s*$/), title = (m ? m[1] : e.SUMMARY).trim(), course = m ? m[2].trim() : "", a = byUid.get(e.UID);
+    if (a) { if (a.dueDate !== due || a.title !== title) { a.dueDate = due; a.title = title; updated++; } continue; }
+    if (new Date(due).getTime() < cutoff) continue;
+    list.push({ id: "assign-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7), canvasUid: e.UID, title, course, type: /assignment/i.test(e.UID) ? (/exam|midterm|final/i.test(title) ? "Exam" : /quiz/i.test(title) ? "Quiz" : "Assignment") : "Event", dueDate: due, location: e.LOCATION || "", completed: false }); added++;
+  }
+  saveAssignments(list); renderAssignments(); return { added, updated };
+}
+function saveCanvasUrl() { localStorage.setItem("canvasUrl", document.getElementById("canvasUrl").value.trim()); syncCanvas(); }
+async function syncCanvas(quiet) {
+  const msg = document.getElementById("canvasMsg"), url = (localStorage.getItem("canvasUrl") || "").trim().replace(/^webcal:/i, "https:");
+  if (!url) { if (!quiet) msg.textContent = "Paste your Canvas calendar feed link first."; return; }
+  if (!quiet) msg.textContent = "Syncing…";
+  try {
+    const w = workerCfg(), r = w.url && w.key ? await fetch(w.url.replace(/\/$/, "") + "/canvas", { method: "POST", headers: { Authorization: "Bearer " + w.key, "Content-Type": "application/json" }, body: JSON.stringify({ url }) }) : await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    const o = mergeCanvas(parseIcs(await r.text())); localStorage.setItem("canvasLast", Date.now());
+    msg.textContent = `✓ ${o.added} new, ${o.updated} updated · ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+  } catch (e) { if (!quiet) msg.textContent = "Your browser can't read the Canvas feed directly. Tap “Import .ics file” (open the feed link in Safari, save the file, then pick it here), or use the Cloudflare Worker in the Discord settings."; }
+}
+function importCanvasFile(e) { const f = e.target.files[0]; e.target.value = ""; if (!f) return; f.text().then(t => { const o = mergeCanvas(parseIcs(t)); document.getElementById("canvasMsg").textContent = `✓ ${o.added} new, ${o.updated} updated from the file`; }); }
+document.getElementById("canvasUrl").value = localStorage.getItem("canvasUrl") || "";
+addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - (+localStorage.getItem("canvasLast") || 0) > 18e5) syncCanvas(true); });
+setTimeout(() => syncCanvas(true), 3000);
+
+// ---------- Canvas account data: grades, submissions, announcements ----------
+let cvCourses = [], cvNews = [];
+function canvasCfg() { return { d: (localStorage.getItem("canvasDomain") || "psu.instructure.com").replace(/^https?:\/\//, "").replace(/\/.*$/, ""), t: localStorage.getItem("canvasToken") || "" }; }
+async function canvasApi(path) {
+  const { d, t } = canvasCfg(), w = workerCfg();
+  const r = w.url && w.key ? await fetch(w.url.replace(/\/$/, "") + "/canvasapi", { method: "POST", headers: { Authorization: "Bearer " + w.key, "Content-Type": "application/json" }, body: JSON.stringify({ domain: d, path, token: t }) }) : await fetch("https://" + d + "/api/v1" + path, { headers: { Authorization: "Bearer " + t } });
+  if (!r.ok) throw new Error(r.status === 401 ? "Canvas rejected the token." : "Canvas error " + r.status);
+  return r.json();
+}
+function saveCanvasAcct() { localStorage.setItem("canvasDomain", document.getElementById("cvDomain").value.trim()); localStorage.setItem("canvasToken", document.getElementById("cvToken").value.trim()); loadCanvasData(); }
+async function loadCanvasData(quiet) {
+  const msg = document.getElementById("canvasAcctMsg"); if (!canvasCfg().t) { if (!quiet) msg.textContent = "Add your access token first."; return; }
+  if (!quiet) msg.textContent = "Loading…";
+  try {
+    cvCourses = (await canvasApi("/courses?enrollment_state=active&include[]=total_scores&per_page=100")).filter(c => c.name && c.enrollments);
+    renderGrades(); await Promise.all([syncSubmissions(), loadAnnouncements()]);
+    localStorage.setItem("canvasAcctLast", Date.now()); msg.textContent = "✓ Updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  } catch (e) { msg.textContent = "⚠️ " + (/Failed to fetch|NetworkError|Load failed/i.test(e.message) ? "Canvas blocked the browser from connecting. Set up the Cloudflare Worker (Discord → Advanced) and try again." : e.message); }
+}
+function renderGrades() {
+  const box = document.getElementById("canvasGrades"); box.innerHTML = "";
+  if (!cvCourses.length) { box.textContent = "No active courses found."; return; }
+  cvCourses.forEach((c, i) => {
+    const en = c.enrollments.find(e => e.type === "student") || c.enrollments[0], sc = en.computed_current_score, gr = en.computed_current_grade;
+    const row = el("div", "cv-grade"), top = el("div"), bar = el("div", "prog"), fill = document.createElement("i");
+    top.append(el("span", "", c.course_code || c.name), el("span", "cv-val", sc == null ? "—" : sc.toFixed(1) + "%" + (gr ? " · " + gr : "")));
+    fill.style.width = Math.max(0, Math.min(100, sc || 0)) + "%"; bar.append(fill); row.append(top, bar); row.onclick = () => openGradeModal(i); box.append(row);
+  });
+}
+function openGradeModal(i) {
+  const c = cvCourses[i], cur = (c.enrollments.find(e => e.type === "student") || c.enrollments[0]).computed_current_score;
+  document.getElementById("modalContent").innerHTML = `<div class="modal-title"></div><div class="modal-section-label">Final exam weight (%)</div><input class="modal-input" id="gmW" type="number" value="20"><div class="modal-section-label">Grade you want (%)</div><input class="modal-input" id="gmT" type="number" value="90"><button class="modal-save-btn" onclick="calcFinal(${cur == null ? "null" : cur})">What do I need on the final?</button><div class="q-exp" id="gmOut"></div>`;
+  document.querySelector("#modalContent .modal-title").textContent = (c.course_code || c.name) + (cur == null ? "" : " · " + cur.toFixed(1) + "% now");
+  document.getElementById("classModal").classList.add("active");
+}
+function calcFinal(cur) {
+  const w = +document.getElementById("gmW").value / 100, t = +document.getElementById("gmT").value, out = document.getElementById("gmOut");
+  if (cur == null || !(w > 0 && w <= 1)) { out.textContent = "I need a current grade and a final weight between 1 and 100."; return; }
+  const need = (t - cur * (1 - w)) / w;
+  out.textContent = need > 100 ? `You'd need ${need.toFixed(1)}%, which is above 100%. A perfect final would land you at ${(cur * (1 - w) + 100 * w).toFixed(1)}%.` : need <= 0 ? "You've already locked in that grade." : `You need about ${need.toFixed(1)}% on the final to finish with ${t}%.`;
+}
+async function syncSubmissions() {
+  const list = loadAssignments(), byId = new Map(list.filter(a => /assignment/.test(a.canvasUid || "")).map(a => [a.canvasUid.replace(/\D/g, ""), a]));
+  if (!byId.size) return;
+  for (const c of cvCourses) {
+    let subs = []; try { subs = await canvasApi(`/courses/${c.id}/students/submissions?student_ids[]=self&per_page=100`); } catch (e) { continue; }
+    for (const s of subs) {
+      const a = byId.get(String(s.assignment_id)); if (!a) continue;
+      const done = !!s.submitted_at || s.workflow_state === "graded";
+      if (done && !a.completed) a.completed = true;
+      a.canvasMissing = !!s.missing && !done;
+    }
+  }
+  saveAssignments(list); renderAssignments();
+}
+async function loadAnnouncements() {
+  if (!cvCourses.length) return;
+  const q = cvCourses.map(c => "context_codes[]=course_" + c.id).join("&"), start = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10);
+  const items = await canvasApi(`/announcements?${q}&start_date=${start}&active_only=true&per_page=15`);
+  cvNews = items.map(n => { const c = cvCourses.find(c => "course_" + c.id === n.context_code); return { title: n.title, course: c ? (c.course_code || c.name) : "", at: n.posted_at || "", url: n.html_url, text: new DOMParser().parseFromString(n.message || "", "text/html").body.textContent.trim().slice(0, 700) }; }).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
+  renderNews();
+}
+function renderNews() {
+  const box = document.getElementById("canvasNews"); box.innerHTML = "";
+  if (!cvNews.length) { box.textContent = "No announcements in the last 3 weeks."; return; }
+  cvNews.forEach(n => { const a = el("a", "tr-item"), w = el("div"); a.href = n.url; a.target = "_blank"; a.rel = "noopener"; w.style.flex = "1"; w.append(el("div", "tr-t", n.title), el("div", "tr-s", n.course + " · " + new Date(n.at).toLocaleDateString([], { month: "short", day: "numeric" }))); a.append(w); box.append(a); });
+  const b = el("button", "scan-btn", "✨ Summarize with AI"), out = el("div", "q-exp"); b.style.cssText = "margin-top:10px;width:100%"; out.style.whiteSpace = "pre-wrap"; b.onclick = () => summarizeNews(out); box.append(b, out);
+}
+async function summarizeNews(out) {
+  if (!localStorage.getItem("aiKey")) { out.textContent = "Add your API key in the AI tab first."; return; }
+  out.textContent = "Summarizing…";
+  try { const d = await callAi({ max_tokens: 500, messages: [{ role: "user", content: "Summarize these course announcements for a college student in a few short bullets, most urgent first. Name the class for each.\n\n" + cvNews.map(n => `[${n.course}] ${n.title}\n${n.text}`).join("\n\n") }] }); out.textContent = d.content.filter(b => b.type === "text").map(b => b.text).join(""); } catch (e) { out.textContent = "⚠️ " + e.message; }
+}
+document.getElementById("cvDomain").value = localStorage.getItem("canvasDomain") || ""; document.getElementById("cvToken").value = localStorage.getItem("canvasToken") || "";
+addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - (+localStorage.getItem("canvasAcctLast") || 0) > 18e5) loadCanvasData(true); });
+setTimeout(() => loadCanvasData(true), 3500);
 
 // ---------- init ----------
 document.getElementById("themeToggle").textContent = (document.documentElement.getAttribute("data-theme") === "dark") ? "☀️" : "🌙";
